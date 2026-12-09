@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <!-- මොබයිල් එකේ ඩාර්ක් මෝඩ් එක ඔටෝමැටික් වෙනස් වෙන එක නවත්තන්න මේක දැම්මා -->
+    <meta name="color-scheme" content="light only" />
     <link rel="icon" href="data:," />
     <title>දවසේ සීට්ටුව</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +16,6 @@
     <style>
       :root {
         /* සුදු පසුබිම සඳහා වර්ණ */
-        --bg-light: #f8f9fa;
         --bg-white: #ffffff;
         
         /* දම්පාට බොක්ස් සඳහා වර්ණ */
@@ -40,12 +40,17 @@
         -webkit-tap-highlight-color: transparent;
       }
 
-      html, body { margin: 0; padding: 0; }
+      /* මොබයිල් සහ ඩෙස්ක්ටොප් දෙකේම පසුබිම තදින්ම සුදු පාට කිරීම */
+      html, body { 
+        margin: 0; 
+        padding: 0; 
+        background-color: #ffffff !important; 
+        background: #ffffff !important;
+        -webkit-text-size-adjust: 100%;
+      }
 
       body {
         min-height: 100vh;
-        /* සුදු පසුබිම */
-        background: var(--bg-white);
         color: var(--text-dark);
         font-family: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif;
         padding: 18px 14px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
@@ -101,6 +106,7 @@
         line-height: 1.25;
         letter-spacing: 0.04em;
         
+        /* සුදු පාට මාරු දුවන එෆෙක්ට් එක */
         background: linear-gradient(
           100deg,
           #ffffff 0%,
@@ -117,6 +123,7 @@
         color: transparent;
         animation: titleSweep 3s linear infinite;
         
+        /* 3D Drop Shadow Effect */
         filter: 
           drop-shadow(2px 2px 0px #4c1d95) 
           drop-shadow(4px 4px 0px #2e1065) 
@@ -195,7 +202,7 @@
       }
 
       .notice .green {
-        color: #16a34a; /* තද කොළ පාට */
+        color: #16a34a; 
         text-shadow: 0 0 10px rgba(34, 224, 122, 0.5);
         font-weight: 800;
       }
