@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>දවසේ සීට්ටුව</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,18 +14,25 @@
     />
     <style>
       :root {
-        --bg: #07030f;
-        --bg-deep: #0d0618;
-        --panel: #120a24;
-        --panel-2: #180d30;
+        /* සුදු පසුබිම සඳහා වර්ණ */
+        --bg-light: #f8f9fa;
+        --bg-white: #ffffff;
+        
+        /* දම්පාට බොක්ස් සඳහා වර්ණ */
+        --panel: #2e1065;
+        --panel-2: #1a0b33;
         --purple: #a855f7;
         --purple-bright: #c084fc;
         --purple-light: #e9d5ff;
         --violet: #7c3aed;
+        
+        /* අකුරු සඳහා වර්ණ */
+        --text-dark: #1a0b33;
+        --text-soft-dark: #4c1d95;
+        --text-white: #ffffff;
+        
         --green: #22e07a;
         --green-bright: #4ade80;
-        --text: #ffffff; /* මුළු වෙබ් එකේම ප්‍රධාන අකුරු සුදු පාට */
-        --text-soft: #f1e8ff; /* ලා සුදු පාට */
       }
 
       * { 
@@ -37,12 +44,9 @@
 
       body {
         min-height: 100vh;
-        background:
-          radial-gradient(ellipse 90% 45% at 50% -5%, rgba(124, 58, 237, 0.35), transparent 65%),
-          radial-gradient(ellipse 60% 35% at 85% 30%, rgba(168, 85, 247, 0.12), transparent 70%),
-          radial-gradient(ellipse 60% 35% at 10% 70%, rgba(34, 224, 122, 0.05), transparent 70%),
-          linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
-        color: var(--text);
+        /* සුදු පසුබිම */
+        background: var(--bg-white);
+        color: var(--text-dark);
         font-family: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif;
         padding: 18px 14px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         padding-bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -56,12 +60,12 @@
         gap: 18px;
       }
 
-      /* ---------- Header ---------- */
+      /* ---------- Header (දම්පාට) ---------- */
       .header-box {
         position: relative;
         overflow: hidden;
-        background: linear-gradient(160deg, #1a0b33 0%, #0d0618 55%, #120a24 100%);
-        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        background: linear-gradient(160deg, #3b0764 0%, #1a0b33 55%, #2e1065 100%);
+        border: 1.5px solid var(--purple-bright);
         border-radius: 22px;
         box-shadow:
           0 0 26px rgba(168, 85, 247, 0.45),
@@ -97,7 +101,6 @@
         line-height: 1.25;
         letter-spacing: 0.04em;
         
-        /* සුදු පාට මාරු දුවන එෆෙක්ට් එක */
         background: linear-gradient(
           100deg,
           #ffffff 0%,
@@ -114,7 +117,6 @@
         color: transparent;
         animation: titleSweep 3s linear infinite;
         
-        /* 3D Drop Shadow Effect */
         filter: 
           drop-shadow(2px 2px 0px #4c1d95) 
           drop-shadow(4px 4px 0px #2e1065) 
@@ -181,37 +183,37 @@
         overflow: hidden;
       }
 
-      /* ---------- Notice ---------- */
+      /* ---------- Notice (සුදු පසුබිමට ගැලපෙන දම්පාට අකුරු) ---------- */
       .notice {
         margin: 0;
         text-align: center;
         font-weight: 700;
         font-size: clamp(0.9rem, 3.2vw, 1.2rem);
         line-height: 1.8;
-        color: #f8f4ff;
+        color: var(--text-soft-dark);
         padding: 4px 6px;
       }
 
       .notice .green {
-        color: var(--green-bright);
-        text-shadow: 0 0 10px rgba(34, 224, 122, 0.85), 0 0 22px rgba(34, 224, 122, 0.45);
+        color: #16a34a; /* තද කොළ පාට */
+        text-shadow: 0 0 10px rgba(34, 224, 122, 0.5);
         font-weight: 800;
       }
 
       .notice .purple {
-        color: var(--purple-bright);
-        text-shadow: 0 0 10px rgba(192, 132, 252, 0.9), 0 0 22px rgba(168, 85, 247, 0.5);
+        color: var(--violet);
+        text-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
         font-weight: 800;
       }
 
-      /* ---------- Grid box ---------- */
+      /* ---------- Grid box (දම්පාට) ---------- */
       .grid-box,
       .history-box {
-        background: linear-gradient(165deg, var(--panel-2) 0%, var(--panel) 60%, #0d0618 100%);
-        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        background: linear-gradient(165deg, #2e1065 0%, #1a0b33 100%);
+        border: 1.5px solid var(--purple);
         border-radius: 20px;
         box-shadow:
-          0 0 22px rgba(168, 85, 247, 0.3),
+          0 8px 30px rgba(168, 85, 247, 0.2),
           inset 0 0 26px rgba(255, 255, 255, 0.05);
         padding: 18px 14px;
       }
@@ -237,9 +239,9 @@
         align-items: center;
         justify-content: center;
         appearance: none;
-        border: 1.5px solid rgba(255, 255, 255, 0.5);
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
         border-radius: 12px;
-        background: linear-gradient(160deg, #1e0f3d 0%, #120826 100%);
+        background: rgba(0, 0, 0, 0.2);
         color: #ffffff;
         font-family: inherit;
         font-weight: 800;
@@ -273,7 +275,7 @@
       }
       
       .num.selected {
-        background: linear-gradient(160deg, #4c1d95 0%, #2e1065 100%);
+        background: rgba(168, 85, 247, 0.4);
         transform: scale(1.05);
         z-index: 2;
       }
@@ -281,7 +283,7 @@
       .num.booked {
         border-color: var(--green);
         color: var(--green);
-        background: rgba(34, 224, 122, 0.08);
+        background: rgba(34, 224, 122, 0.1);
         box-shadow: 0 0 15px rgba(34, 224, 122, 0.4), inset 0 0 10px rgba(34, 224, 122, 0.2);
         cursor: not-allowed;
         pointer-events: none;
@@ -368,7 +370,7 @@
       .modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.9);
+        background: rgba(0, 0, 0, 0.7);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -383,8 +385,8 @@
         pointer-events: auto;
       }
       .modal-box {
-        background: linear-gradient(165deg, var(--panel-2) 0%, var(--panel) 100%);
-        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        background: linear-gradient(165deg, #2e1065 0%, #1a0b33 100%);
+        border: 1.5px solid var(--purple-bright);
         border-radius: 20px;
         padding: 24px 20px;
         max-width: 400px;
@@ -443,7 +445,7 @@
       
       /* History Items */
       .history-item {
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.08);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 12px;
         padding: 15px;
@@ -624,16 +626,16 @@
           const numsStr = selectedNumbers.sort((a,b)=>a-b).map(n => (n<10?'0':'')+n).join(', ');
           
           openModal(`
-            <h2 class="modal-title" style="font-size:1.1rem; color:var(--text-soft);">පහල තොරතුරු ඇතුලත් කරන්න කරුණා කරලා</h2>
-            <div style="background:rgba(168,85,247,0.1); border:1px solid var(--purple); border-radius:10px; padding:12px; margin-bottom:15px;">
-              <div style="color:var(--purple-bright); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ${numsStr}</div>
+            <h2 class="modal-title" style="font-size:1.1rem; color:#e9d5ff;">පහල තොරතුරු ඇතුලත් කරන්න කරුණා කරලා</h2>
+            <div style="background:rgba(168,85,247,0.2); border:1px solid var(--purple-bright); border-radius:10px; padding:12px; margin-bottom:15px;">
+              <div style="color:var(--purple-light); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ${numsStr}</div>
               <div style="color:var(--green); font-size:1.2rem; font-weight:800;">මුළු මුදල: රු. ${total}.00</div>
-              <div style="font-size:0.85rem; color:var(--text-soft);">(එක කොටුවකට රු. 100 බැගින්)</div>
+              <div style="font-size:0.85rem; color:#e9d5ff;">(එක කොටුවකට රු. 100 බැගින්)</div>
             </div>
             <input type="text" id="inputName" class="modal-input" placeholder="ඔබගෙ නම ?" required>
             <input type="tel" id="inputPhone" class="modal-input" placeholder="ඔබගේ වැඩ කරන දුරකතන අංකය" required>
             <button class="modal-btn btn-yes" style="margin-top:5px;" onclick="window.submitBooking()">අංක ටික ලාබා ගැනිම සදහා ඔබන්න</button>
-            <button class="modal-btn btn-no" style="background:transparent; color:var(--text-soft); box-shadow:none;" onclick="window.closeModalGlobal()">අවලංගු කරන්න</button>
+            <button class="modal-btn btn-no" style="background:transparent; color:#e9d5ff; box-shadow:none;" onclick="window.closeModalGlobal()">අවලංගු කරන්න</button>
           `);
         };
 
@@ -680,7 +682,7 @@
             <div style="padding: 10px 0;">
               <div style="font-size: 4.5rem; margin-bottom: 10px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; text-shadow: 0 0 20px rgba(34,224,122,0.5);">🎉</div>
               <h2 class="modal-title" style="color:var(--green); font-size:1.4rem; margin-bottom:10px;">සුබ පැතුම්!</h2>
-              <p style="color:var(--text); font-size:1.1rem; font-weight:700; margin-bottom:20px;">ඔබ දැනටමත් එම අංක ටික ලාබා ගෙන ඇත.</p>
+              <p style="color:#ffffff; font-size:1.1rem; font-weight:700; margin-bottom:20px;">ඔබ දැනටමත් එම අංක ටික ලාබා ගෙන ඇත.</p>
               <button class="modal-btn btn-yes" onclick="window.closeModalGlobal()">හරි</button>
             </div>
           `);
@@ -690,7 +692,7 @@
           historyBody.innerHTML = '';
           
           if (bookings.length === 0) {
-            historyBody.innerHTML = '<div style="text-align:center; color:var(--text-soft); font-size:0.9rem;">තවම කිසිවෙකු අංක ලබාගෙන නොමැත.</div>';
+            historyBody.innerHTML = '<div style="text-align:center; color:#e9d5ff; font-size:0.9rem;">තවම කිසිවෙකු අංක ලබාගෙන නොමැත.</div>';
             return;
           }
 
@@ -704,7 +706,7 @@
             div.innerHTML = `
               <div class="h-details">
                 <strong>${b.name}</strong> <span style="font-size:0.9rem;">(${b.phone})</span><br>
-                අංක: <span style="color:var(--purple-bright); font-weight:800;">${numsFormatted}</span><br>
+                අංක: <span style="color:var(--purple-light); font-weight:800;">${numsFormatted}</span><br>
                 මුදල: <span style="color:var(--green); font-weight:800;">රු. ${b.amount}.00</span>
               </div>
               <div class="h-actions">
