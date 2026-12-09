@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <!-- මොබයිල් එකේ ඩාර්ක් මෝඩ් එක ඔටෝමැටික් වෙනස් වෙන එක නවත්තන්න මේක දැම්මා -->
-    <meta name="color-scheme" content="light only" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
     <link rel="icon" href="data:," />
     <title>දවසේ සීට්ටුව</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,24 +15,21 @@
     />
     <style>
       :root {
-        /* සුදු පසුබිම සඳහා වර්ණ */
         --bg-white: #ffffff;
-        
-        /* දම්පාට බොක්ස් සඳහා වර්ණ */
         --panel: #2e1065;
         --panel-2: #1a0b33;
         --purple: #a855f7;
         --purple-bright: #c084fc;
         --purple-light: #e9d5ff;
         --violet: #7c3aed;
-        
-        /* අකුරු සඳහා වර්ණ */
         --text-dark: #1a0b33;
         --text-soft-dark: #4c1d95;
         --text-white: #ffffff;
-        
         --green: #22e07a;
         --green-bright: #4ade80;
+        
+        /* මොබයිල් ෆෝන් වල බලෙන් ඩාර්ක් මෝඩ් එක එන එක නවත්තන කෝඩ් එක */
+        color-scheme: light only !important;
       }
 
       * { 
@@ -40,13 +37,21 @@
         -webkit-tap-highlight-color: transparent;
       }
 
-      /* මොබයිල් සහ ඩෙස්ක්ටොප් දෙකේම පසුබිම තදින්ම සුදු පාට කිරීම */
       html, body { 
         margin: 0; 
         padding: 0; 
         background-color: #ffffff !important; 
         background: #ffffff !important;
         -webkit-text-size-adjust: 100%;
+        forced-color-adjust: none; /* මේක තමයි බලෙන් පාට වෙනස් වෙන එක නවත්තන්නේ */
+      }
+
+      /* ෆෝන් එක ඩාර්ක් මෝඩ් එකේ තිබ්බත් සුදු පාටම තියාගන්න */
+      @media (prefers-color-scheme: dark) {
+        html, body {
+          background-color: #ffffff !important;
+          background: #ffffff !important;
+        }
       }
 
       body {
@@ -69,7 +74,7 @@
       .header-box {
         position: relative;
         overflow: hidden;
-        background: linear-gradient(160deg, #3b0764 0%, #1a0b33 55%, #2e1065 100%);
+        background: linear-gradient(160deg, #3b0764 0%, #1a0b33 55%, #2e1065 100%) !important;
         border: 1.5px solid var(--purple-bright);
         border-radius: 22px;
         box-shadow:
@@ -106,7 +111,6 @@
         line-height: 1.25;
         letter-spacing: 0.04em;
         
-        /* සුදු පාට මාරු දුවන එෆෙක්ට් එක */
         background: linear-gradient(
           100deg,
           #ffffff 0%,
@@ -123,7 +127,6 @@
         color: transparent;
         animation: titleSweep 3s linear infinite;
         
-        /* 3D Drop Shadow Effect */
         filter: 
           drop-shadow(2px 2px 0px #4c1d95) 
           drop-shadow(4px 4px 0px #2e1065) 
@@ -178,7 +181,7 @@
         position: absolute;
         inset: 7px;
         border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #2a1450 0%, #150a2c 70%);
+        background: radial-gradient(circle at 35% 30%, #2a1450 0%, #150a2c 70%) !important;
         border: 1px solid rgba(255, 255, 255, 0.4);
         display: flex;
         align-items: center;
@@ -190,25 +193,25 @@
         overflow: hidden;
       }
 
-      /* ---------- Notice (සුදු පසුබිමට ගැලපෙන දම්පාට අකුරු) ---------- */
+      /* ---------- Notice ---------- */
       .notice {
         margin: 0;
         text-align: center;
         font-weight: 700;
         font-size: clamp(0.9rem, 3.2vw, 1.2rem);
         line-height: 1.8;
-        color: var(--text-soft-dark);
+        color: var(--text-soft-dark) !important;
         padding: 4px 6px;
       }
 
       .notice .green {
-        color: #16a34a; 
+        color: #16a34a !important; 
         text-shadow: 0 0 10px rgba(34, 224, 122, 0.5);
         font-weight: 800;
       }
 
       .notice .purple {
-        color: var(--violet);
+        color: var(--violet) !important;
         text-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
         font-weight: 800;
       }
@@ -216,7 +219,7 @@
       /* ---------- Grid box (දම්පාට) ---------- */
       .grid-box,
       .history-box {
-        background: linear-gradient(165deg, #2e1065 0%, #1a0b33 100%);
+        background: linear-gradient(165deg, #2e1065 0%, #1a0b33 100%) !important;
         border: 1.5px solid var(--purple);
         border-radius: 20px;
         box-shadow:
@@ -248,8 +251,8 @@
         appearance: none;
         border: 1.5px solid rgba(255, 255, 255, 0.4);
         border-radius: 12px;
-        background: rgba(0, 0, 0, 0.2);
-        color: #ffffff;
+        background: rgba(0, 0, 0, 0.2) !important;
+        color: #ffffff !important;
         font-family: inherit;
         font-weight: 800;
         font-size: clamp(0.95rem, 3.6vw, 1.25rem);
@@ -282,15 +285,15 @@
       }
       
       .num.selected {
-        background: rgba(168, 85, 247, 0.4);
+        background: rgba(168, 85, 247, 0.4) !important;
         transform: scale(1.05);
         z-index: 2;
       }
 
       .num.booked {
         border-color: var(--green);
-        color: var(--green);
-        background: rgba(34, 224, 122, 0.1);
+        color: var(--green) !important;
+        background: rgba(34, 224, 122, 0.1) !important;
         box-shadow: 0 0 15px rgba(34, 224, 122, 0.4), inset 0 0 10px rgba(34, 224, 122, 0.2);
         cursor: not-allowed;
         pointer-events: none;
@@ -305,7 +308,7 @@
         font-weight: 800;
         font-size: clamp(1.1rem, 4vw, 1.6rem);
         line-height: 1.6;
-        color: #ffffff;
+        color: #ffffff !important;
         text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
         margin-bottom: 15px;
       }
@@ -360,8 +363,8 @@
         padding: 16px;
         margin-top: 20px;
         border-radius: 12px;
-        background: linear-gradient(100deg, var(--violet), var(--purple));
-        color: #fff;
+        background: linear-gradient(100deg, var(--violet), var(--purple)) !important;
+        color: #fff !important;
         font-weight: 800;
         font-size: 1.1rem;
         border: 1px solid rgba(255, 255, 255, 0.3);
@@ -377,7 +380,7 @@
       .modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.7);
+        background: rgba(0, 0, 0, 0.7) !important;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -392,7 +395,7 @@
         pointer-events: auto;
       }
       .modal-box {
-        background: linear-gradient(165deg, #2e1065 0%, #1a0b33 100%);
+        background: linear-gradient(165deg, #2e1065 0%, #1a0b33 100%) !important;
         border: 1.5px solid var(--purple-bright);
         border-radius: 20px;
         padding: 24px 20px;
@@ -409,7 +412,7 @@
         transform: scale(1);
       }
       .modal-title {
-        color: #ffffff;
+        color: #ffffff !important;
         font-size: 1.2rem;
         margin: 0 0 15px;
         font-weight: 800;
@@ -421,8 +424,8 @@
         margin-bottom: 15px;
         border-radius: 10px;
         border: 1.5px solid rgba(255, 255, 255, 0.3);
-        background: rgba(0, 0, 0, 0.4);
-        color: #fff;
+        background: rgba(0, 0, 0, 0.4) !important;
+        color: #fff !important;
         font-family: inherit;
         font-size: 16px;
         outline: none;
@@ -446,13 +449,13 @@
         touch-action: manipulation;
       }
       .modal-btn:active { transform: scale(0.97); }
-      .modal-btn.btn-yes { background: var(--green); color: #000; box-shadow: 0 0 15px rgba(34, 224, 122, 0.4); }
-      .modal-btn.btn-no { background: #ff4d4d; color: #fff; box-shadow: 0 0 15px rgba(255, 77, 77, 0.3); }
-      .modal-btn.btn-submit { background: var(--purple); color: #fff; box-shadow: 0 0 15px rgba(168, 85, 247, 0.5); }
+      .modal-btn.btn-yes { background: var(--green) !important; color: #000 !important; box-shadow: 0 0 15px rgba(34, 224, 122, 0.4); }
+      .modal-btn.btn-no { background: #ff4d4d !important; color: #fff !important; box-shadow: 0 0 15px rgba(255, 77, 77, 0.3); }
+      .modal-btn.btn-submit { background: var(--purple) !important; color: #fff !important; box-shadow: 0 0 15px rgba(168, 85, 247, 0.5); }
       
       /* History Items */
       .history-item {
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.08) !important;
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 12px;
         padding: 15px;
@@ -461,10 +464,10 @@
       .h-details {
         font-size: 0.95rem;
         line-height: 1.7;
-        color: #ffffff;
+        color: #ffffff !important;
         word-break: break-word;
       }
-      .h-details strong { color: #ffffff; font-size: 1.05rem; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+      .h-details strong { color: #ffffff !important; font-size: 1.05rem; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
       .h-actions {
         display: flex;
         gap: 10px;
@@ -484,17 +487,17 @@
         touch-action: manipulation;
       }
       .h-btn:active { transform: scale(0.96); }
-      .paid-btn { background: rgba(34, 224, 122, 0.15); color: var(--green); border: 1px solid var(--green); }
-      .remove-btn { background: rgba(255, 77, 77, 0.15); color: #ff4d4d; border: 1px solid #ff4d4d; }
+      .paid-btn { background: rgba(34, 224, 122, 0.15) !important; color: var(--green) !important; border: 1px solid var(--green); }
+      .remove-btn { background: rgba(255, 77, 77, 0.15) !important; color: #ff4d4d !important; border: 1px solid #ff4d4d; }
       .paid-success-msg {
-        color: var(--green);
+        color: var(--green) !important;
         font-weight: 800;
         font-size: 0.95rem;
         text-shadow: 0 0 10px rgba(34, 224, 122, 0.5);
         flex: 1;
         text-align: center;
         padding: 8px;
-        background: rgba(34, 224, 122, 0.1);
+        background: rgba(34, 224, 122, 0.1) !important;
         border-radius: 8px;
       }
 
@@ -634,7 +637,7 @@
           
           openModal(`
             <h2 class="modal-title" style="font-size:1.1rem; color:#e9d5ff;">පහල තොරතුරු ඇතුලත් කරන්න කරුණා කරලා</h2>
-            <div style="background:rgba(168,85,247,0.2); border:1px solid var(--purple-bright); border-radius:10px; padding:12px; margin-bottom:15px;">
+            <div style="background:rgba(168,85,247,0.2) !important; border:1px solid var(--purple-bright); border-radius:10px; padding:12px; margin-bottom:15px;">
               <div style="color:var(--purple-light); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ${numsStr}</div>
               <div style="color:var(--green); font-size:1.2rem; font-weight:800;">මුළු මුදල: රු. ${total}.00</div>
               <div style="font-size:0.85rem; color:#e9d5ff;">(එක කොටුවකට රු. 100 බැගින්)</div>
@@ -642,7 +645,7 @@
             <input type="text" id="inputName" class="modal-input" placeholder="ඔබගෙ නම ?" required>
             <input type="tel" id="inputPhone" class="modal-input" placeholder="ඔබගේ වැඩ කරන දුරකතන අංකය" required>
             <button class="modal-btn btn-yes" style="margin-top:5px;" onclick="window.submitBooking()">අංක ටික ලාබා ගැනිම සදහා ඔබන්න</button>
-            <button class="modal-btn btn-no" style="background:transparent; color:#e9d5ff; box-shadow:none;" onclick="window.closeModalGlobal()">අවලංගු කරන්න</button>
+            <button class="modal-btn btn-no" style="background:transparent !important; color:#e9d5ff !important; box-shadow:none;" onclick="window.closeModalGlobal()">අවලංගු කරන්න</button>
           `);
         };
 
@@ -688,8 +691,8 @@
           openModal(`
             <div style="padding: 10px 0;">
               <div style="font-size: 4.5rem; margin-bottom: 10px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; text-shadow: 0 0 20px rgba(34,224,122,0.5);">🎉</div>
-              <h2 class="modal-title" style="color:var(--green); font-size:1.4rem; margin-bottom:10px;">සුබ පැතුම්!</h2>
-              <p style="color:#ffffff; font-size:1.1rem; font-weight:700; margin-bottom:20px;">ඔබ දැනටමත් එම අංක ටික ලාබා ගෙන ඇත.</p>
+              <h2 class="modal-title" style="color:var(--green) !important; font-size:1.4rem; margin-bottom:10px;">සුබ පැතුම්!</h2>
+              <p style="color:#ffffff !important; font-size:1.1rem; font-weight:700; margin-bottom:20px;">ඔබ දැනටමත් එම අංක ටික ලාබා ගෙන ඇත.</p>
               <button class="modal-btn btn-yes" onclick="window.closeModalGlobal()">හරි</button>
             </div>
           `);
