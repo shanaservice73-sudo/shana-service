@@ -24,8 +24,8 @@
         --violet: #7c3aed;
         --green: #22e07a;
         --green-bright: #4ade80;
-        --text: #f3efff;
-        --text-soft: #d8ccf5;
+        --text: #ffffff; /* මුළු වෙබ් එකේම ප්‍රධාන අකුරු සුදු පාට */
+        --text-soft: #f1e8ff; /* ලා සුදු පාට */
       }
 
       * { 
@@ -61,12 +61,12 @@
         position: relative;
         overflow: hidden;
         background: linear-gradient(160deg, #1a0b33 0%, #0d0618 55%, #120a24 100%);
-        border: 1.5px solid rgba(192, 132, 252, 0.75);
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
         border-radius: 22px;
         box-shadow:
           0 0 26px rgba(168, 85, 247, 0.45),
           0 0 70px rgba(124, 58, 237, 0.25),
-          inset 0 0 34px rgba(124, 58, 237, 0.18);
+          inset 0 0 34px rgba(255, 255, 255, 0.1);
         padding: 20px 22px;
         display: flex;
         align-items: center;
@@ -78,7 +78,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: radial-gradient(ellipse 70% 55% at 30% 20%, rgba(192, 132, 252, 0.16), transparent 70%);
+        background: radial-gradient(ellipse 70% 55% at 30% 20%, rgba(255, 255, 255, 0.1), transparent 70%);
         pointer-events: none;
       }
 
@@ -96,32 +96,34 @@
         font-size: clamp(1.8rem, 6.5vw, 4rem);
         line-height: 1.25;
         letter-spacing: 0.04em;
+        
+        /* සුදු පාට මාරු දුවන එෆෙක්ට් එක */
         background: linear-gradient(
           100deg,
-          #7c3aed 0%,
-          #c084fc 18%,
-          #ffffff 38%,
-          #a855f7 55%,
-          #e9d5ff 72%,
-          #7c3aed 100%
+          #ffffff 0%,
+          #e9d5ff 20%,
+          #ffffff 40%,
+          #c084fc 60%,
+          #ffffff 80%,
+          #ffffff 100%
         );
-        background-size: 220% 100%;
+        background-size: 250% auto;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
         color: transparent;
-        animation: titleSweep 4.5s linear infinite;
+        animation: titleSweep 3s linear infinite;
         
         /* 3D Drop Shadow Effect */
         filter: 
           drop-shadow(2px 2px 0px #4c1d95) 
           drop-shadow(4px 4px 0px #2e1065) 
-          drop-shadow(0 0 15px rgba(168, 85, 247, 0.6));
+          drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
       }
 
       @keyframes titleSweep {
         0% { background-position: 0% 50%; }
-        100% { background-position: 220% 50%; }
+        100% { background-position: 250% 50%; }
       }
 
       .site-subtitle {
@@ -129,8 +131,8 @@
         font-weight: 700;
         font-size: clamp(0.85rem, 3.2vw, 1.45rem);
         line-height: 1.4;
-        color: var(--purple-light);
-        text-shadow: 0 0 10px rgba(192, 132, 252, 0.65);
+        color: #ffffff;
+        text-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
         letter-spacing: 0.02em;
       }
 
@@ -150,13 +152,13 @@
         padding: 4px;
         background: conic-gradient(
           from 0deg,
-          #a855f7, #22e07a, #e9d5ff, #7c3aed, #4ade80, #a855f7
+          #ffffff, #a855f7, #ffffff, #7c3aed, #ffffff, #a855f7
         );
         animation: ringSpin 5s linear infinite;
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
-        filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.8));
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
       }
 
       @keyframes ringSpin {
@@ -168,13 +170,13 @@
         inset: 7px;
         border-radius: 50%;
         background: radial-gradient(circle at 35% 30%, #2a1450 0%, #150a2c 70%);
-        border: 1px solid rgba(192, 132, 252, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.4);
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: clamp(1.8rem, 5vw, 3.2rem);
         line-height: 1;
-        box-shadow: inset 0 0 22px rgba(124, 58, 237, 0.35);
+        box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.2);
         user-select: none;
         overflow: hidden;
       }
@@ -186,7 +188,7 @@
         font-weight: 700;
         font-size: clamp(0.9rem, 3.2vw, 1.2rem);
         line-height: 1.8;
-        color: var(--text-soft);
+        color: #f8f4ff;
         padding: 4px 6px;
       }
 
@@ -206,11 +208,11 @@
       .grid-box,
       .history-box {
         background: linear-gradient(165deg, var(--panel-2) 0%, var(--panel) 60%, #0d0618 100%);
-        border: 1.5px solid rgba(168, 85, 247, 0.6);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
         border-radius: 20px;
         box-shadow:
           0 0 22px rgba(168, 85, 247, 0.3),
-          inset 0 0 26px rgba(124, 58, 237, 0.12);
+          inset 0 0 26px rgba(255, 255, 255, 0.05);
         padding: 18px 14px;
       }
 
@@ -235,10 +237,10 @@
         align-items: center;
         justify-content: center;
         appearance: none;
-        border: 1.5px solid rgba(192, 132, 252, 0.65);
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
         border-radius: 12px;
         background: linear-gradient(160deg, #1e0f3d 0%, #120826 100%);
-        color: var(--purple-light);
+        color: #ffffff;
         font-family: inherit;
         font-weight: 800;
         font-size: clamp(0.95rem, 3.6vw, 1.25rem);
@@ -246,10 +248,10 @@
         min-height: 48px;
         padding: 10px 2px;
         cursor: pointer;
-        text-shadow: 0 0 8px rgba(192, 132, 252, 0.7);
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
         box-shadow:
           0 0 8px rgba(168, 85, 247, 0.2),
-          inset 0 0 10px rgba(124, 58, 237, 0.1);
+          inset 0 0 10px rgba(255, 255, 255, 0.1);
         opacity: 0;
         animation: numIn 0.55s ease forwards;
         transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
@@ -262,16 +264,16 @@
       }
 
       .num:hover:not(.booked), .num.selected {
-        border-color: #e9d5ff;
+        border-color: #ffffff;
         color: #ffffff;
         box-shadow:
-          0 0 24px rgba(192, 132, 252, 0.85),
+          0 0 24px rgba(255, 255, 255, 0.6),
           0 0 44px rgba(168, 85, 247, 0.4),
-          inset 0 0 18px rgba(168, 85, 247, 0.35);
+          inset 0 0 18px rgba(255, 255, 255, 0.4);
       }
       
       .num.selected {
-        background: linear-gradient(160deg, #3a1b6e 0%, #1a0b33 100%);
+        background: linear-gradient(160deg, #4c1d95 0%, #2e1065 100%);
         transform: scale(1.05);
         z-index: 2;
       }
@@ -284,6 +286,7 @@
         cursor: not-allowed;
         pointer-events: none;
         transform: scale(0.98);
+        text-shadow: 0 0 8px rgba(34, 224, 122, 0.8);
       }
 
       /* ---------- History ---------- */
@@ -293,8 +296,8 @@
         font-weight: 800;
         font-size: clamp(1.1rem, 4vw, 1.6rem);
         line-height: 1.6;
-        color: var(--purple-light);
-        text-shadow: 0 0 12px rgba(192, 132, 252, 0.6);
+        color: #ffffff;
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
         margin-bottom: 15px;
       }
 
@@ -308,7 +311,6 @@
       @media (max-width: 480px) {
         body { padding: 12px 10px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
         
-        /* මෙතන තමයි වෙනස්කම් කළේ - DP එක සහ මාතෘකාව පැත්තට පැත්ත එන්න */
         .header-box { 
           padding: 15px 12px; 
           gap: 12px; 
@@ -322,7 +324,7 @@
           filter: 
             drop-shadow(1.5px 1.5px 0px #4c1d95) 
             drop-shadow(3px 3px 0px #2e1065) 
-            drop-shadow(0 0 10px rgba(168, 85, 247, 0.6));
+            drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
         }
         .dp-wrap { 
           width: clamp(65px, 18vw, 85px); 
@@ -353,7 +355,7 @@
         color: #fff;
         font-weight: 800;
         font-size: 1.1rem;
-        border: none;
+        border: 1px solid rgba(255, 255, 255, 0.3);
         cursor: pointer;
         box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
         animation: popIn 0.3s ease;
@@ -382,12 +384,12 @@
       }
       .modal-box {
         background: linear-gradient(165deg, var(--panel-2) 0%, var(--panel) 100%);
-        border: 1.5px solid var(--purple);
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
         border-radius: 20px;
         padding: 24px 20px;
         max-width: 400px;
         width: 100%;
-        box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+        box-shadow: 0 0 40px rgba(168, 85, 247, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.05);
         transform: scale(0.9);
         transition: transform 0.3s;
         text-align: center;
@@ -398,7 +400,7 @@
         transform: scale(1);
       }
       .modal-title {
-        color: var(--purple-light);
+        color: #ffffff;
         font-size: 1.2rem;
         margin: 0 0 15px;
         font-weight: 800;
@@ -409,8 +411,8 @@
         padding: 14px;
         margin-bottom: 15px;
         border-radius: 10px;
-        border: 1.5px solid rgba(192, 132, 252, 0.4);
-        background: rgba(0, 0, 0, 0.3);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.4);
         color: #fff;
         font-family: inherit;
         font-size: 16px;
@@ -418,8 +420,8 @@
         transition: border 0.2s;
       }
       .modal-input:focus {
-        border-color: var(--purple-bright);
-        box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        border-color: #ffffff;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
       }
       .modal-btn {
         padding: 14px 20px;
@@ -441,8 +443,8 @@
       
       /* History Items */
       .history-item {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(168, 85, 247, 0.3);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 12px;
         padding: 15px;
         animation: fadeInUp 0.4s ease;
@@ -450,15 +452,15 @@
       .h-details {
         font-size: 0.95rem;
         line-height: 1.7;
-        color: var(--text-soft);
+        color: #ffffff;
         word-break: break-word;
       }
-      .h-details strong { color: var(--text); font-size: 1.05rem; }
+      .h-details strong { color: #ffffff; font-size: 1.05rem; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
       .h-actions {
         display: flex;
         gap: 10px;
         margin-top: 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
         padding-top: 12px;
       }
       .h-btn {
