@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>දවසේ සීට්ටුව</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07030f;
+        --bg-deep: #0d0618;
+        --panel: #120a24;
+        --panel-2: #180d30;
+        --purple: #a855f7;
+        --purple-bright: #c084fc;
+        --purple-light: #e9d5ff;
+        --violet: #7c3aed;
+        --green: #22e07a;
+        --green-bright: #4ade80;
+        --text: #f3efff;
+        --text-soft: #d8ccf5;
+      }
+
+      * { 
+        box-sizing: border-box; 
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html, body { margin: 0; padding: 0; }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse 90% 45% at 50% -5%, rgba(124, 58, 237, 0.35), transparent 65%),
+          radial-gradient(ellipse 60% 35% at 85% 30%, rgba(168, 85, 247, 0.12), transparent 70%),
+          radial-gradient(ellipse 60% 35% at 10% 70%, rgba(34, 224, 122, 0.05), transparent 70%),
+          linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif;
+        padding: 18px 14px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        padding-bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      /* ---------- Header ---------- */
+      .header-box {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(160deg, #1a0b33 0%, #0d0618 55%, #120a24 100%);
+        border: 1.5px solid rgba(192, 132, 252, 0.75);
+        border-radius: 22px;
+        box-shadow:
+          0 0 26px rgba(168, 85, 247, 0.45),
+          0 0 70px rgba(124, 58, 237, 0.25),
+          inset 0 0 34px rgba(124, 58, 237, 0.18);
+        padding: 30px 22px 34px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .header-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 70% 55% at 30% 20%, rgba(192, 132, 252, 0.16), transparent 70%);
+        pointer-events: none;
+      }
+
+      .title-block {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .site-title {
+        margin: 0;
+        font-weight: 900;
+        font-size: clamp(2.1rem, 8.2vw, 4.3rem);
+        line-height: 1.25;
+        letter-spacing: 0.04em;
+        background: linear-gradient(
+          100deg,
+          #7c3aed 0%,
+          #c084fc 18%,
+          #ffffff 38%,
+          #a855f7 55%,
+          #e9d5ff 72%,
+          #7c3aed 100%
+        );
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: titleSweep 4.5s linear infinite;
+        filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.55));
+      }
+
+      @keyframes titleSweep {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 220% 50%; }
+      }
+
+      .site-subtitle {
+        margin: 10px 0 0;
+        font-weight: 700;
+        font-size: clamp(1rem, 3.6vw, 1.45rem);
+        line-height: 1.5;
+        color: var(--purple-light);
+        text-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+        letter-spacing: 0.02em;
+      }
+
+      /* ---------- DP ---------- */
+      .dp-wrap {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 1;
+        width: clamp(80px, 22vw, 140px);
+        height: clamp(80px, 22vw, 140px);
+      }
+
+      .dp-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        padding: 4px;
+        background: conic-gradient(
+          from 0deg,
+          #a855f7, #22e07a, #e9d5ff, #7c3aed, #4ade80, #a855f7
+        );
+        animation: ringSpin 5s linear infinite;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.8));
+      }
+
+      @keyframes ringSpin {
+        to { transform: rotate(360deg); }
+      }
+
+      .dp-circle {
+        position: absolute;
+        inset: 7px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #2a1450 0%, #150a2c 70%);
+        border: 1px solid rgba(192, 132, 252, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(2rem, 6vw, 3.6rem);
+        line-height: 1;
+        box-shadow: inset 0 0 22px rgba(124, 58, 237, 0.35);
+        user-select: none;
+        overflow: hidden;
+      }
+
+      /* ---------- Notice ---------- */
+      .notice {
+        margin: 0;
+        text-align: center;
+        font-weight: 700;
+        font-size: clamp(0.9rem, 3.2vw, 1.2rem);
+        line-height: 1.8;
+        color: var(--text-soft);
+        padding: 4px 6px;
+      }
+
+      .notice .green {
+        color: var(--green-bright);
+        text-shadow: 0 0 10px rgba(34, 224, 122, 0.85), 0 0 22px rgba(34, 224, 122, 0.45);
+        font-weight: 800;
+      }
+
+      .notice .purple {
+        color: var(--purple-bright);
+        text-shadow: 0 0 10px rgba(192, 132, 252, 0.9), 0 0 22px rgba(168, 85, 247, 0.5);
+        font-weight: 800;
+      }
+
+      /* ---------- Grid box ---------- */
+      .grid-box,
+      .history-box {
+        background: linear-gradient(165deg, var(--panel-2) 0%, var(--panel) 60%, #0d0618 100%);
+        border: 1.5px solid rgba(168, 85, 247, 0.6);
+        border-radius: 20px;
+        box-shadow:
+          0 0 22px rgba(168, 85, 247, 0.3),
+          inset 0 0 26px rgba(124, 58, 237, 0.12);
+        padding: 18px 14px;
+      }
+
+      .number-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+
+      @media (min-width: 640px) {
+        .number-grid {
+          grid-template-columns: repeat(10, 1fr);
+          gap: 10px;
+        }
+      }
+
+      .num {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        appearance: none;
+        border: 1.5px solid rgba(192, 132, 252, 0.65);
+        border-radius: 12px;
+        background: linear-gradient(160deg, #1e0f3d 0%, #120826 100%);
+        color: var(--purple-light);
+        font-family: inherit;
+        font-weight: 800;
+        font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+        letter-spacing: 0.05em;
+        min-height: 48px;
+        padding: 10px 2px;
+        cursor: pointer;
+        text-shadow: 0 0 8px rgba(192, 132, 252, 0.7);
+        box-shadow:
+          0 0 8px rgba(168, 85, 247, 0.2),
+          inset 0 0 10px rgba(124, 58, 237, 0.1);
+        opacity: 0;
+        animation: numIn 0.55s ease forwards;
+        transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+        touch-action: manipulation;
+      }
+
+      @keyframes numIn {
+        from { opacity: 0; transform: translateY(10px) scale(0.92); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .num:hover:not(.booked), .num.selected {
+        border-color: #e9d5ff;
+        color: #ffffff;
+        box-shadow:
+          0 0 24px rgba(192, 132, 252, 0.85),
+          0 0 44px rgba(168, 85, 247, 0.4),
+          inset 0 0 18px rgba(168, 85, 247, 0.35);
+      }
+      
+      .num.selected {
+        background: linear-gradient(160deg, #3a1b6e 0%, #1a0b33 100%);
+        transform: scale(1.05);
+        z-index: 2;
+      }
+
+      .num.booked {
+        border-color: var(--green);
+        color: var(--green);
+        background: rgba(34, 224, 122, 0.08);
+        box-shadow: 0 0 15px rgba(34, 224, 122, 0.4), inset 0 0 10px rgba(34, 224, 122, 0.2);
+        cursor: not-allowed;
+        pointer-events: none;
+        transform: scale(0.98);
+      }
+
+      /* ---------- History ---------- */
+      .history-title {
+        margin: 0;
+        text-align: center;
+        font-weight: 800;
+        font-size: clamp(1.1rem, 4vw, 1.6rem);
+        line-height: 1.6;
+        color: var(--purple-light);
+        text-shadow: 0 0 12px rgba(192, 132, 252, 0.6);
+        margin-bottom: 15px;
+      }
+
+      .history-body {
+        min-height: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (max-width: 480px) {
+        body { padding: 12px 10px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+        .header-box { padding: 20px 12px 24px; gap: 10px; flex-direction: column; text-align: center; }
+        .dp-wrap { margin-bottom: 5px; }
+        .grid-box, .history-box { padding: 12px 10px; }
+        .num { min-height: 42px; font-size: 0.95rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .site-title,
+        .dp-ring,
+        .num {
+          animation: none;
+        }
+        .num { opacity: 1; }
+      }
+
+      /* ---------- New Components ---------- */
+      .book-trigger-btn {
+        display: none;
+        width: 100%;
+        padding: 16px;
+        margin-top: 20px;
+        border-radius: 12px;
+        background: linear-gradient(100deg, var(--violet), var(--purple));
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.1rem;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+        animation: popIn 0.3s ease;
+        transition: transform 0.2s;
+        touch-action: manipulation;
+      }
+      .book-trigger-btn:active { transform: scale(0.97); }
+
+      /* Modals */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9); /* Removed blur for performance */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        padding: 15px;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-box {
+        background: linear-gradient(165deg, var(--panel-2) 0%, var(--panel) 100%);
+        border: 1.5px solid var(--purple);
+        border-radius: 20px;
+        padding: 24px 20px;
+        max-width: 400px;
+        width: 100%;
+        box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+        transform: scale(0.9);
+        transition: transform 0.3s;
+        text-align: center;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-overlay.active .modal-box {
+        transform: scale(1);
+      }
+      .modal-title {
+        color: var(--purple-light);
+        font-size: 1.2rem;
+        margin: 0 0 15px;
+        font-weight: 800;
+        line-height: 1.5;
+      }
+      .modal-input {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(192, 132, 252, 0.4);
+        background: rgba(0, 0, 0, 0.3);
+        color: #fff;
+        font-family: inherit;
+        font-size: 16px;
+        outline: none;
+        transition: border 0.2s;
+      }
+      .modal-input:focus {
+        border-color: var(--purple-bright);
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+      }
+      .modal-btn {
+        padding: 14px 20px;
+        border-radius: 10px;
+        border: none;
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        width: 100%;
+        margin-bottom: 10px;
+        transition: 0.2s;
+        touch-action: manipulation;
+      }
+      .modal-btn:active { transform: scale(0.97); }
+      .modal-btn.btn-yes { background: var(--green); color: #000; box-shadow: 0 0 15px rgba(34, 224, 122, 0.4); }
+      .modal-btn.btn-no { background: #ff4d4d; color: #fff; box-shadow: 0 0 15px rgba(255, 77, 77, 0.3); }
+      .modal-btn.btn-submit { background: var(--purple); color: #fff; box-shadow: 0 0 15px rgba(168, 85, 247, 0.5); }
+      
+      /* History Items */
+      .history-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        border-radius: 12px;
+        padding: 15px;
+        animation: fadeInUp 0.4s ease;
+      }
+      .h-details {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--text-soft);
+        word-break: break-word;
+      }
+      .h-details strong { color: var(--text); font-size: 1.05rem; }
+      .h-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 12px;
+      }
+      .h-btn {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: none;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        flex: 1;
+        touch-action: manipulation;
+      }
+      .h-btn:active { transform: scale(0.96); }
+      .paid-btn { background: rgba(34, 224, 122, 0.15); color: var(--green); border: 1px solid var(--green); }
+      .remove-btn { background: rgba(255, 77, 77, 0.15); color: #ff4d4d; border: 1px solid #ff4d4d; }
+      .paid-success-msg {
+        color: var(--green);
+        font-weight: 800;
+        font-size: 0.95rem;
+        text-shadow: 0 0 10px rgba(34, 224, 122, 0.5);
+        flex: 1;
+        text-align: center;
+        padding: 8px;
+        background: rgba(34, 224, 122, 0.1);
+        border-radius: 8px;
+      }
+
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes popIn {
+        0% { transform: scale(0.5); opacity: 0; }
+        80% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- 1) Header -->
+      <header class="header-box">
+        <div class="title-block">
+          <h1 class="site-title">දවසේ සීට්ටුව</h1>
+          <p class="site-subtitle">මහජන සම්පත - කපමු දිනමු</p>
+        </div>
+        <div class="dp-wrap" aria-hidden="true">
+          <div class="dp-ring"></div>
+          <!-- ඔයාගේ ඉමේජ් එක මෙතනට දාන්න -->
+          <div class="dp-circle">🎟️</div>
+        </div>
+      </header>
+
+      <!-- 2) Notice -->
+      <p class="notice">පහල <span class="green">කොළ පාට</span> වී ඇති අංක දැනටමත් ලබාගෙන ඇත. <span class="purple">දම්පාට</span> අංක ලබා ගැනීමේ හැකියාව තවමත් ඇති බව ඉතාමත් කරුණාවෙන් දන්වා සිටිමි.</p>
+
+      <!-- 3) Number grid 00–99 -->
+      <section class="grid-box" aria-label="අංක 00 සිට 99 දක්වා">
+        <div class="number-grid" id="numberGrid"></div>
+        <button id="bookTriggerBtn" class="book-trigger-btn">තෝරාගත් අංක වෙන් කරගන්න</button>
+      </section>
+
+      <!-- 4) History -->
+      <section class="history-box">
+        <h2 class="history-title">දැනටමත් අංක ලබාගෙන ඇති අය</h2>
+        <div class="history-body" id="historyBody"></div>
+      </section>
+
+    </main>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box" id="modalContent"></div>
+    </div>
+
+    <script>
+      (function () {
+        // State Management
+        let gridState = Array(100).fill('available'); 
+        let selectedNumbers = [];
+        let bookings = []; 
+
+        // Elements
+        const grid = document.getElementById("numberGrid");
+        const historyBody = document.getElementById("historyBody");
+        const bookTriggerBtn = document.getElementById("bookTriggerBtn");
+        const modalOverlay = document.getElementById("modalOverlay");
+        const modalContent = document.getElementById("modalContent");
+
+        // Initialize Grid (Optimized with DocumentFragment to prevent reflow lag)
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i <= 99; i++) {
+          let label = (i < 10 ? "0" : "") + i;
+          let btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "num";
+          btn.textContent = label;
+          btn.dataset.num = i;
+          // Reduced delay slightly for faster visual load
+          btn.style.animationDelay = (i * 0.015) + "s"; 
+          
+          btn.addEventListener('click', () => handleNumberClick(i));
+          fragment.appendChild(btn);
+        }
+        grid.appendChild(fragment);
+
+        // Grid Click Logic
+        function handleNumberClick(num) {
+          const btn = grid.querySelector(`[data-num="${num}"]`);
+          if (gridState[num] === 'booked') return;
+
+          if (gridState[num] === 'available') {
+            gridState[num] = 'selected';
+            selectedNumbers.push(num);
+            btn.classList.add('selected');
+          } else if (gridState[num] === 'selected') {
+            gridState[num] = 'available';
+            selectedNumbers = selectedNumbers.filter(n => n !== num);
+            btn.classList.remove('selected');
+          }
+
+          updateTriggerBtn();
+        }
+
+        function updateTriggerBtn() {
+          if (selectedNumbers.length > 0) {
+            bookTriggerBtn.style.display = 'block';
+            bookTriggerBtn.textContent = `තෝරාගත් අංක වෙන් කරගන්න (${selectedNumbers.length})`;
+          } else {
+            bookTriggerBtn.style.display = 'none';
+          }
+        }
+
+        // Modal Functions
+        function openModal(html) {
+          modalContent.innerHTML = html;
+          modalOverlay.classList.add('active');
+        }
+
+        function closeModal() {
+          modalOverlay.classList.remove('active');
+        }
+
+        // Confirmation Flow
+        bookTriggerBtn.addEventListener('click', () => {
+          openModal(`
+            <h2 class="modal-title">ඔබ ඔය අංකය/අංක ටික ලාබා ගන්නවද?</h2>
+            <button class="modal-btn btn-yes" onclick="window.proceedToForm()">ඔවු මම ලාබා ගන්නවා</button>
+            <button class="modal-btn btn-no" onclick="window.cancelSelection()">නැහැ</button>
+          `);
+        });
+
+        window.cancelSelection = function() {
+          selectedNumbers.forEach(num => {
+            gridState[num] = 'available';
+            const btn = grid.querySelector(`[data-num="${num}"]`);
+            if (btn) btn.classList.remove('selected');
+          });
+          selectedNumbers = [];
+          updateTriggerBtn();
+          closeModal();
+        };
+
+        window.proceedToForm = function() {
+          const total = selectedNumbers.length * 100;
+          const numsStr = selectedNumbers.sort((a,b)=>a-b).map(n => (n<10?'0':'')+n).join(', ');
+          
+          openModal(`
+            <h2 class="modal-title" style="font-size:1.1rem; color:var(--text-soft);">පහල තොරතුරු ඇතුලත් කරන්න කරුණා කරලා</h2>
+            <div style="background:rgba(168,85,247,0.1); border:1px solid var(--purple); border-radius:10px; padding:12px; margin-bottom:15px;">
+              <div style="color:var(--purple-bright); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ${numsStr}</div>
+              <div style="color:var(--green); font-size:1.2rem; font-weight:800;">මුළු මුදල: රු. ${total}.00</div>
+              <div style="font-size:0.85rem; color:var(--text-soft);">(එක කොටුවකට රු. 100 බැගින්)</div>
+            </div>
+            <input type="text" id="inputName" class="modal-input" placeholder="ඔබගෙ නම ?" required>
+            <input type="tel" id="inputPhone" class="modal-input" placeholder="ඔබගේ වැඩ කරන දුරකතන අංකය" required>
+            <button class="modal-btn btn-yes" style="margin-top:5px;" onclick="window.submitBooking()">අංක ටික ලාබා ගැනිම සදහා ඔබන්න</button>
+            <button class="modal-btn btn-no" style="background:transparent; color:var(--text-soft); box-shadow:none;" onclick="window.closeModalGlobal()">අවලංගු කරන්න</button>
+          `);
+        };
+
+        window.closeModalGlobal = closeModal;
+
+        // Submit Booking
+        window.submitBooking = function() {
+          const name = document.getElementById('inputName').value.trim();
+          const phone = document.getElementById('inputPhone').value.trim();
+
+          if (!name || !phone) {
+            alert("කරුණාකර ඔබගේ නම සහ දුරකථන අංකය ඇතුළත් කරන්න.");
+            return;
+          }
+
+          const total = selectedNumbers.length * 100;
+          const booking = {
+            id: Date.now(),
+            name: name,
+            phone: phone,
+            numbers: [...selectedNumbers],
+            amount: total,
+            paid: false
+          };
+
+          bookings.push(booking);
+
+          // Update Grid to Booked
+          selectedNumbers.forEach(num => {
+            gridState[num] = 'booked';
+            const btn = grid.querySelector(`[data-num="${num}"]`);
+            if (btn) {
+              btn.classList.remove('selected');
+              btn.classList.add('booked');
+            }
+          });
+
+          selectedNumbers = [];
+          updateTriggerBtn();
+          renderHistory();
+          showSuccessAnimation();
+        };
+
+        function showSuccessAnimation() {
+          openModal(`
+            <div style="padding: 10px 0;">
+              <div style="font-size: 4.5rem; margin-bottom: 10px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; text-shadow: 0 0 20px rgba(34,224,122,0.5);">🎉</div>
+              <h2 class="modal-title" style="color:var(--green); font-size:1.4rem; margin-bottom:10px;">සුබ පැතුම්!</h2>
+              <p style="color:var(--text); font-size:1.1rem; font-weight:700; margin-bottom:20px;">ඔබ දැනටමත් එම අංක ටික ලාබා ගෙන ඇත.</p>
+              <button class="modal-btn btn-yes" onclick="window.closeModalGlobal()">හරි</button>
+            </div>
+          `);
+        }
+
+        // History Render
+        function renderHistory() {
+          historyBody.innerHTML = '';
+          
+          if (bookings.length === 0) {
+            historyBody.innerHTML = '<div style="text-align:center; color:var(--text-soft); font-size:0.9rem;">තවම කිසිවෙකු අංක ලබාගෙන නොමැත.</div>';
+            return;
+          }
+
+          // Show newest first
+          [...bookings].reverse().forEach(b => {
+            const div = document.createElement('div');
+            div.className = 'history-item';
+            div.id = `booking-${b.id}`;
+            
+            const numsFormatted = b.numbers.sort((a,b)=>a-b).map(n => (n<10?'0':'')+n).join(', ');
+            
+            div.innerHTML = `
+              <div class="h-details">
+                <strong>${b.name}</strong> <span style="font-size:0.9rem;">(${b.phone})</span><br>
+                අංක: <span style="color:var(--purple-bright); font-weight:800;">${numsFormatted}</span><br>
+                මුදල: <span style="color:var(--green); font-weight:800;">රු. ${b.amount}.00</span>
+              </div>
+              <div class="h-actions">
+                ${!b.paid ? `
+                  <button class="h-btn paid-btn" onclick="window.markPaid(${b.id})">මුදල් හරි</button>
+                  <button class="h-btn remove-btn" onclick="window.removeBooking(${b.id})">ඉවත් කිරිම</button>
+                ` : `
+                  <div class="paid-success-msg">✅ මුදල් ලාබා ගැනිම සාර්ථකයි</div>
+                `}
+              </div>
+            `;
+            historyBody.appendChild(div);
+          });
+        }
+
+        // Mark Paid
+        window.markPaid = function(id) {
+          const pwd = prompt("ඔබගේ මුරපදය ඇතුලත් කරන්න");
+          if (pwd === "555") {
+            const b = bookings.find(x => x.id === id);
+            if (b) {
+              b.paid = true;
+              renderHistory();
+            }
+          } else if (pwd !== null) {
+            alert("මුරපදය වැරදියි!");
+          }
+        };
+
+        // Remove Booking
+        window.removeBooking = function(id) {
+          const pwd = prompt("මුරපදය ඇතුලත් කරන්න");
+          if (pwd === "555") {
+            const bIndex = bookings.findIndex(x => x.id === id);
+            if (bIndex > -1) {
+              const b = bookings[bIndex];
+              // Free the numbers in grid
+              b.numbers.forEach(num => {
+                gridState[num] = 'available';
+                const btn = grid.querySelector(`[data-num="${num}"]`);
+                if (btn) btn.classList.remove('booked');
+              });
+              bookings.splice(bIndex, 1);
+              renderHistory();
+            }
+          } else if (pwd !== null) {
+            alert("මුරපදය වැරදියි!");
+          }
+        };
+
+        // Render Initial state
+        renderHistory();
+      })();
+    </script>
+  </body>
+</html>
