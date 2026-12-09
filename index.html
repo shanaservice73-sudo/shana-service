@@ -214,7 +214,7 @@
         font-weight: 800;
       }
 
-      /* ---------- Reveal Button (අලුත් බටන් එක) ---------- */
+      /* ---------- Reveal Button ---------- */
       .reveal-btn {
         display: block;
         width: 100%;
@@ -550,10 +550,10 @@
       <!-- 2) Notice -->
       <p class="notice">පහල <span class="green">කොළ පාට</span> වී ඇති අංක දැනටමත් ලබාගෙන ඇත. <span class="purple">දම්පාට</span> අංක ලබා ගැනීමේ හැකියාව තවමත් ඇති බව ඉතාමත් කරුණාවෙන් දන්වා සිටිමි.</p>
 
-      <!-- අලුත් බටන් එක (අංක පෙන්නන්න) -->
+      <!-- අලුත් බටන් එක -->
       <button id="revealGridBtn" class="reveal-btn">අංක ලාබා ගැනිමට ඔබන්න</button>
 
-      <!-- 3) Number grid 00–99 (මුලින් හංගලා තියෙන්නේ) -->
+      <!-- 3) Number grid 00–99 -->
       <section class="grid-box" id="numberGridContainer" style="display: none;" aria-label="අංක 00 සිට 99 දක්වා">
         <div class="number-grid" id="numberGrid"></div>
         <button id="bookTriggerBtn" class="book-trigger-btn">තෝරාගත් අංක වෙන් කරගන්න</button>
@@ -574,26 +574,55 @@
 
     <script>
       (function () {
-        let gridState = Array(100).fill('available'); 
-        let selectedNumbers = [];
-        let bookings = []; 
+        // දත්ත Save වෙන තැන (Refresh වුනත් මැකෙන්නේ නෑ)
+        let savedGridState = JSON.parse(localStorage.getItem('dimuwa_gridState')) || Array(100).fill('available');
+        
+        // කලින් Select කරලා තිබ්බ ඒවා ආයේ Available කරන්න ඕනි Refresh වෙද්දී
+        for(let i=0; i<100; i++) {
+            if (savedGridState[i] === 'selected') {
+                savedGridState[i] = 'available';
+            }
+        }
+        let gridState = savedGridState;
+        
+        let bookings = JSON.parse(localStorage.getItem('dimuwa_bookings')) || []; 
+        let isGridRevealed = localStorage.getItem('dimuwa_isRevealed') === 'true';
+        
+        let selectedNumbers = []; 
 
         const grid = document.getElementById("numberGrid");
         const historyBody = document.getElementById("historyBody");
         const bookTriggerBtn = document.getElementById("bookTriggerBtn");
         const modalOverlay = document.getElementById("modalOverlay");
         const modalContent = document.getElementById("modalContent");
-        
-        // අලුත් බටන් එකට අදාල විස්තර
         const revealGridBtn = document.getElementById("revealGridBtn");
         const numberGridContainer = document.getElementById("numberGridContainer");
 
-        // බටන් එක ක්ලික් කරාම අංක කොටු පෙන්නන්න
+        // දත්ත Save කරන ෆන්ක්ෂන් එක
+        function saveState() {
+          localStorage.setItem('dimuwa_gridState', JSON.stringify(gridState));
+          localStorage.setItem('dimuwa_bookings', JSON.stringify(bookings));
+          localStorage.setItem('dimuwa_isRevealed', isGridRevealed);
+        }
+
+        // Grid එක පෙන්නන/හංගන ලොජික් එක
+        function applyGridVisibility() {
+          if (isGridRevealed) {
+            numberGridContainer.style.display = 'block';
+            revealGridBtn.style.display = 'none';
+          } else {
+            numberGridContainer.style.display = 'none';
+            revealGridBtn.style.display = 'block';
+          }
+        }
+
         revealGridBtn.addEventListener('click', () => {
-          numberGridContainer.style.display = 'block';
-          revealGridBtn.style.display = 'none'; // බටන් එක හංගන්න
+          isGridRevealed = true;
+          saveState();
+          applyGridVisibility();
         });
 
+        // Grid එක හදන කොටස
         const fragment = document.createDocumentFragment();
         for (let i = 0; i <= 99; i++) {
           let label = (i < 10 ? "0" : "") + i;
@@ -604,10 +633,19 @@
           btn.dataset.num = i;
           btn.style.animationDelay = (i * 0.015) + "s"; 
           
+          // කලින් Book කරලා තියෙනවා නම් ඒවා කොළ පාට කරන්න
+          if (gridState[i] === 'booked') {
+            btn.classList.add('booked');
+          }
+          
           btn.addEventListener('click', () => handleNumberClick(i));
           fragment.appendChild(btn);
         }
         grid.appendChild(fragment);
+
+        // පේජ් එක ලෝඩ් වෙද්දී දත්ත පෙන්නන්න
+        applyGridVisibility();
+        renderHistory();
 
         function handleNumberClick(num) {
           const btn = grid.querySelector(`[data-num="${num}"]`);
@@ -715,6 +753,7 @@
 
           selectedNumbers = [];
           updateTriggerBtn();
+          saveState(); // දත්ත Save කරනවා
           renderHistory();
           showSuccessAnimation();
         };
@@ -770,6 +809,7 @@
             const b = bookings.find(x => x.id === id);
             if (b) {
               b.paid = true;
+              saveState(); // දත්ත Save කරනවා
               renderHistory();
             }
           } else if (pwd !== null) {
@@ -789,6 +829,7 @@
                 if (btn) btn.classList.remove('booked');
               });
               bookings.splice(bIndex, 1);
+              saveState(); // දත්ත Save කරනවා
               renderHistory();
             }
           } else if (pwd !== null) {
