@@ -586,7 +586,9 @@
         let gridState = savedGridState;
         
         let bookings = JSON.parse(localStorage.getItem('dimuwa_bookings')) || []; 
-        let isGridRevealed = localStorage.getItem('dimuwa_isRevealed') === 'true';
+        
+        // රිෆෙශ් කරාම බටන් එක එන්න ඕනි නිසා මේක හැම වෙලාවෙම 'false' කරන්න ඕනි
+        let isGridRevealed = false; 
         
         let selectedNumbers = []; 
 
@@ -598,11 +600,10 @@
         const revealGridBtn = document.getElementById("revealGridBtn");
         const numberGridContainer = document.getElementById("numberGridContainer");
 
-        // දත්ත Save කරන ෆන්ක්ෂන් එක
+        // දත්ත Save කරන ෆන්ක්ෂන් එක (isGridRevealed මෙතනින් අයින් කළා)
         function saveState() {
           localStorage.setItem('dimuwa_gridState', JSON.stringify(gridState));
           localStorage.setItem('dimuwa_bookings', JSON.stringify(bookings));
-          localStorage.setItem('dimuwa_isRevealed', isGridRevealed);
         }
 
         // Grid එක පෙන්නන/හංගන ලොජික් එක
@@ -618,7 +619,6 @@
 
         revealGridBtn.addEventListener('click', () => {
           isGridRevealed = true;
-          saveState();
           applyGridVisibility();
         });
 
