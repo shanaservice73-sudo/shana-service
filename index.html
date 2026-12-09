@@ -67,10 +67,11 @@
           0 0 26px rgba(168, 85, 247, 0.45),
           0 0 70px rgba(124, 58, 237, 0.25),
           inset 0 0 34px rgba(124, 58, 237, 0.18);
-        padding: 30px 22px 34px;
+        padding: 20px 22px;
         display: flex;
         align-items: center;
-        gap: 20px;
+        justify-content: space-between;
+        gap: 15px;
       }
 
       .header-box::before {
@@ -84,7 +85,7 @@
       .title-block {
         flex: 1 1 auto;
         min-width: 0;
-        text-align: center;
+        text-align: left;
         position: relative;
         z-index: 1;
       }
@@ -92,7 +93,7 @@
       .site-title {
         margin: 0;
         font-weight: 900;
-        font-size: clamp(2.1rem, 8.2vw, 4.3rem);
+        font-size: clamp(1.8rem, 6.5vw, 4rem);
         line-height: 1.25;
         letter-spacing: 0.04em;
         background: linear-gradient(
@@ -110,7 +111,12 @@
         -webkit-text-fill-color: transparent;
         color: transparent;
         animation: titleSweep 4.5s linear infinite;
-        filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.55));
+        
+        /* 3D Drop Shadow Effect */
+        filter: 
+          drop-shadow(2px 2px 0px #4c1d95) 
+          drop-shadow(4px 4px 0px #2e1065) 
+          drop-shadow(0 0 15px rgba(168, 85, 247, 0.6));
       }
 
       @keyframes titleSweep {
@@ -119,12 +125,12 @@
       }
 
       .site-subtitle {
-        margin: 10px 0 0;
+        margin: 8px 0 0;
         font-weight: 700;
-        font-size: clamp(1rem, 3.6vw, 1.45rem);
-        line-height: 1.5;
+        font-size: clamp(0.85rem, 3.2vw, 1.45rem);
+        line-height: 1.4;
         color: var(--purple-light);
-        text-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+        text-shadow: 0 0 10px rgba(192, 132, 252, 0.65);
         letter-spacing: 0.02em;
       }
 
@@ -133,8 +139,8 @@
         flex: 0 0 auto;
         position: relative;
         z-index: 1;
-        width: clamp(80px, 22vw, 140px);
-        height: clamp(80px, 22vw, 140px);
+        width: clamp(75px, 20vw, 130px);
+        height: clamp(75px, 20vw, 130px);
       }
 
       .dp-ring {
@@ -166,7 +172,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: clamp(2rem, 6vw, 3.6rem);
+        font-size: clamp(1.8rem, 5vw, 3.2rem);
         line-height: 1;
         box-shadow: inset 0 0 22px rgba(124, 58, 237, 0.35);
         user-select: none;
@@ -301,8 +307,28 @@
 
       @media (max-width: 480px) {
         body { padding: 12px 10px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-        .header-box { padding: 20px 12px 24px; gap: 10px; flex-direction: column; text-align: center; }
-        .dp-wrap { margin-bottom: 5px; }
+        
+        /* මෙතන තමයි වෙනස්කම් කළේ - DP එක සහ මාතෘකාව පැත්තට පැත්ත එන්න */
+        .header-box { 
+          padding: 15px 12px; 
+          gap: 12px; 
+          flex-direction: row; 
+        }
+        .title-block { 
+          text-align: left; 
+        }
+        .site-title {
+          font-size: clamp(1.6rem, 7vw, 2.2rem);
+          filter: 
+            drop-shadow(1.5px 1.5px 0px #4c1d95) 
+            drop-shadow(3px 3px 0px #2e1065) 
+            drop-shadow(0 0 10px rgba(168, 85, 247, 0.6));
+        }
+        .dp-wrap { 
+          width: clamp(65px, 18vw, 85px); 
+          height: clamp(65px, 18vw, 85px); 
+        }
+        
         .grid-box, .history-box { padding: 12px 10px; }
         .num { min-height: 42px; font-size: 0.95rem; }
       }
@@ -340,7 +366,7 @@
       .modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.9); /* Removed blur for performance */
+        background: rgba(0, 0, 0, 0.9);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -512,19 +538,16 @@
 
     <script>
       (function () {
-        // State Management
         let gridState = Array(100).fill('available'); 
         let selectedNumbers = [];
         let bookings = []; 
 
-        // Elements
         const grid = document.getElementById("numberGrid");
         const historyBody = document.getElementById("historyBody");
         const bookTriggerBtn = document.getElementById("bookTriggerBtn");
         const modalOverlay = document.getElementById("modalOverlay");
         const modalContent = document.getElementById("modalContent");
 
-        // Initialize Grid (Optimized with DocumentFragment to prevent reflow lag)
         const fragment = document.createDocumentFragment();
         for (let i = 0; i <= 99; i++) {
           let label = (i < 10 ? "0" : "") + i;
@@ -533,7 +556,6 @@
           btn.className = "num";
           btn.textContent = label;
           btn.dataset.num = i;
-          // Reduced delay slightly for faster visual load
           btn.style.animationDelay = (i * 0.015) + "s"; 
           
           btn.addEventListener('click', () => handleNumberClick(i));
@@ -541,7 +563,6 @@
         }
         grid.appendChild(fragment);
 
-        // Grid Click Logic
         function handleNumberClick(num) {
           const btn = grid.querySelector(`[data-num="${num}"]`);
           if (gridState[num] === 'booked') return;
@@ -568,7 +589,6 @@
           }
         }
 
-        // Modal Functions
         function openModal(html) {
           modalContent.innerHTML = html;
           modalOverlay.classList.add('active');
@@ -578,7 +598,6 @@
           modalOverlay.classList.remove('active');
         }
 
-        // Confirmation Flow
         bookTriggerBtn.addEventListener('click', () => {
           openModal(`
             <h2 class="modal-title">ඔබ ඔය අංකය/අංක ටික ලාබා ගන්නවද?</h2>
@@ -618,7 +637,6 @@
 
         window.closeModalGlobal = closeModal;
 
-        // Submit Booking
         window.submitBooking = function() {
           const name = document.getElementById('inputName').value.trim();
           const phone = document.getElementById('inputPhone').value.trim();
@@ -640,7 +658,6 @@
 
           bookings.push(booking);
 
-          // Update Grid to Booked
           selectedNumbers.forEach(num => {
             gridState[num] = 'booked';
             const btn = grid.querySelector(`[data-num="${num}"]`);
@@ -667,7 +684,6 @@
           `);
         }
 
-        // History Render
         function renderHistory() {
           historyBody.innerHTML = '';
           
@@ -676,7 +692,6 @@
             return;
           }
 
-          // Show newest first
           [...bookings].reverse().forEach(b => {
             const div = document.createElement('div');
             div.className = 'history-item';
@@ -703,7 +718,6 @@
           });
         }
 
-        // Mark Paid
         window.markPaid = function(id) {
           const pwd = prompt("ඔබගේ මුරපදය ඇතුලත් කරන්න");
           if (pwd === "555") {
@@ -717,14 +731,12 @@
           }
         };
 
-        // Remove Booking
         window.removeBooking = function(id) {
           const pwd = prompt("මුරපදය ඇතුලත් කරන්න");
           if (pwd === "555") {
             const bIndex = bookings.findIndex(x => x.id === id);
             if (bIndex > -1) {
               const b = bookings[bIndex];
-              // Free the numbers in grid
               b.numbers.forEach(num => {
                 gridState[num] = 'available';
                 const btn = grid.querySelector(`[data-num="${num}"]`);
@@ -738,7 +750,6 @@
           }
         };
 
-        // Render Initial state
         renderHistory();
       })();
     </script>
