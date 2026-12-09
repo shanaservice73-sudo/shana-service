@@ -28,7 +28,6 @@
         --green: #22e07a;
         --green-bright: #4ade80;
         
-        /* මොබයිල් ෆෝන් වල බලෙන් ඩාර්ක් මෝඩ් එක එන එක නවත්තන කෝඩ් එක */
         color-scheme: light only !important;
       }
 
@@ -43,10 +42,9 @@
         background-color: #ffffff !important; 
         background: #ffffff !important;
         -webkit-text-size-adjust: 100%;
-        forced-color-adjust: none; /* මේක තමයි බලෙන් පාට වෙනස් වෙන එක නවත්තන්නේ */
+        forced-color-adjust: none;
       }
 
-      /* ෆෝන් එක ඩාර්ක් මෝඩ් එකේ තිබ්බත් සුදු පාටම තියාගන්න */
       @media (prefers-color-scheme: dark) {
         html, body {
           background-color: #ffffff !important;
@@ -215,6 +213,27 @@
         text-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
         font-weight: 800;
       }
+
+      /* ---------- Reveal Button (අලුත් බටන් එක) ---------- */
+      .reveal-btn {
+        display: block;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 16px;
+        border-radius: 12px;
+        background: linear-gradient(100deg, var(--violet), var(--purple)) !important;
+        color: #ffffff !important;
+        font-weight: 800;
+        font-size: 1.1rem;
+        border: 1.5px solid var(--purple-light);
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        transition: transform 0.2s;
+        touch-action: manipulation;
+        animation: popIn 0.4s ease;
+      }
+      .reveal-btn:active { transform: scale(0.97); }
 
       /* ---------- Grid box (දම්පාට) ---------- */
       .grid-box,
@@ -531,8 +550,11 @@
       <!-- 2) Notice -->
       <p class="notice">පහල <span class="green">කොළ පාට</span> වී ඇති අංක දැනටමත් ලබාගෙන ඇත. <span class="purple">දම්පාට</span> අංක ලබා ගැනීමේ හැකියාව තවමත් ඇති බව ඉතාමත් කරුණාවෙන් දන්වා සිටිමි.</p>
 
-      <!-- 3) Number grid 00–99 -->
-      <section class="grid-box" aria-label="අංක 00 සිට 99 දක්වා">
+      <!-- අලුත් බටන් එක (අංක පෙන්නන්න) -->
+      <button id="revealGridBtn" class="reveal-btn">අංක ලාබා ගැනිමට ඔබන්න</button>
+
+      <!-- 3) Number grid 00–99 (මුලින් හංගලා තියෙන්නේ) -->
+      <section class="grid-box" id="numberGridContainer" style="display: none;" aria-label="අංක 00 සිට 99 දක්වා">
         <div class="number-grid" id="numberGrid"></div>
         <button id="bookTriggerBtn" class="book-trigger-btn">තෝරාගත් අංක වෙන් කරගන්න</button>
       </section>
@@ -561,6 +583,16 @@
         const bookTriggerBtn = document.getElementById("bookTriggerBtn");
         const modalOverlay = document.getElementById("modalOverlay");
         const modalContent = document.getElementById("modalContent");
+        
+        // අලුත් බටන් එකට අදාල විස්තර
+        const revealGridBtn = document.getElementById("revealGridBtn");
+        const numberGridContainer = document.getElementById("numberGridContainer");
+
+        // බටන් එක ක්ලික් කරාම අංක කොටු පෙන්නන්න
+        revealGridBtn.addEventListener('click', () => {
+          numberGridContainer.style.display = 'block';
+          revealGridBtn.style.display = 'none'; // බටන් එක හංගන්න
+        });
 
         const fragment = document.createDocumentFragment();
         for (let i = 0; i <= 99; i++) {
