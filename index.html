@@ -146,13 +146,20 @@
         letter-spacing: 0.02em;
       }
 
-      /* ---------- DP ---------- */
-      .dp-wrap {
+      /* ---------- DP & Reset Section ---------- */
+      .right-action-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
         flex: 0 0 auto;
-        position: relative;
         z-index: 1;
-        width: clamp(75px, 20vw, 130px);
-        height: clamp(75px, 20vw, 130px);
+      }
+
+      .dp-wrap {
+        position: relative;
+        width: clamp(70px, 18vw, 120px);
+        height: clamp(70px, 18vw, 120px);
       }
 
       .dp-ring {
@@ -190,6 +197,24 @@
         user-select: none;
         overflow: hidden;
       }
+
+      /* නැවත පටන් ගන්න බටන් එක */
+      .reset-btn {
+        background: rgba(255, 255, 255, 0.15) !important;
+        border: 1px solid var(--purple-light);
+        color: white !important;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: clamp(0.65rem, 2vw, 0.8rem);
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        touch-action: manipulation;
+        white-space: nowrap;
+        box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+      }
+      .reset-btn:hover { background: rgba(255, 255, 255, 0.3) !important; }
+      .reset-btn:active { transform: scale(0.95); }
 
       /* ---------- Notice ---------- */
       .notice {
@@ -344,7 +369,7 @@
         
         .header-box { 
           padding: 15px 12px; 
-          gap: 12px; 
+          gap: 10px; 
           flex-direction: row; 
         }
         .title-block { 
@@ -357,9 +382,10 @@
             drop-shadow(3px 3px 0px #2e1065) 
             drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
         }
+        .right-action-block { gap: 6px; }
         .dp-wrap { 
-          width: clamp(65px, 18vw, 85px); 
-          height: clamp(65px, 18vw, 85px); 
+          width: clamp(60px, 16vw, 75px); 
+          height: clamp(60px, 16vw, 75px); 
         }
         
         .grid-box, .history-box { padding: 12px 10px; }
@@ -540,11 +566,15 @@
           <h1 class="site-title">දවසේ සීට්ටුව</h1>
           <p class="site-subtitle">මහජන සම්පත - කපමු දිනමු</p>
         </div>
-        <div class="dp-wrap" aria-hidden="true">
-          <div class="dp-ring"></div>
-          <!-- ඔයාගේ ඉමේජ් එක මෙතනට දාන්න -->
-          <div class="dp-circle">
-  <img src="image.jpg" alt="DP" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+        <div class="right-action-block">
+          <div class="dp-wrap" aria-hidden="true">
+            <div class="dp-ring"></div>
+            <!-- ඔයාගේ ඉමේජ් එක මෙතනට දාන්න -->
+            <div class="dp-circle">
+              <img src="image.jpg" alt="DP" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+            </div>
+          </div>
+          <button id="resetBtn" class="reset-btn">නැවත පටන් ගන්න</button>
         </div>
       </header>
 
@@ -588,7 +618,6 @@
         
         let bookings = JSON.parse(localStorage.getItem('dimuwa_bookings')) || []; 
         
-        // රිෆෙශ් කරාම බටන් එක එන්න ඕනි නිසා මේක හැම වෙලාවෙම 'false' කරන්න ඕනි
         let isGridRevealed = false; 
         
         let selectedNumbers = []; 
@@ -600,8 +629,9 @@
         const modalContent = document.getElementById("modalContent");
         const revealGridBtn = document.getElementById("revealGridBtn");
         const numberGridContainer = document.getElementById("numberGridContainer");
+        const resetBtn = document.getElementById("resetBtn");
 
-        // දත්ත Save කරන ෆන්ක්ෂන් එක (isGridRevealed මෙතනින් අයින් කළා)
+        // දත්ත Save කරන ෆන්ක්ෂන් එක
         function saveState() {
           localStorage.setItem('dimuwa_gridState', JSON.stringify(gridState));
           localStorage.setItem('dimuwa_bookings', JSON.stringify(bookings));
@@ -621,6 +651,18 @@
         revealGridBtn.addEventListener('click', () => {
           isGridRevealed = true;
           applyGridVisibility();
+        });
+
+        // නැවත පටන් ගන්න බටන් එකේ ලොජික් එක
+        resetBtn.addEventListener('click', () => {
+          const pwd = prompt("මුරපදය ඇතුලත් කරන්න");
+          if (pwd === "555") {
+            localStorage.removeItem('dimuwa_gridState');
+            localStorage.removeItem('dimuwa_bookings');
+            location.reload(); // වෙබ් එක රීෆ්‍රෙශ් වෙනවා
+          } else if (pwd !== null) {
+            alert("මුරපදය වැරදියි!");
+          }
         });
 
         // Grid එක හදන කොටස
