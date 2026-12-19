@@ -906,7 +906,7 @@
       <!-- 4) History -->
       <section class="history-box">
         <h2 class="history-title">දැනටමත් අංක ලබාගෙන ඇති අය</h2>
-        <p class="history-help">උදා: <strong>00 -5</strong> = අංක 00 පස් වරක් ගෙන ඇත</p>
+        <p class="history-help">උදා: <strong>01-3 ලබාගෙන ඇත</strong> = අංක 01 තුන් වරක් ගෙන ඇත</p>
         <div class="history-body" id="historyBody"></div>
       </section>
 
@@ -1137,7 +1137,7 @@
             '<div style="background:rgba(168,85,247,0.2) !important; border:1px solid var(--purple-bright); border-radius:10px; padding:12px; margin-bottom:15px;">' +
               '<div style="color:var(--purple-light); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ' + numsStr + '</div>' +
               '<div style="color:var(--green); font-size:1.2rem; font-weight:800;">මුළු මුදල: රු. ' + total + '.00</div>' +
-              '<div style="font-size:0.8rem; color:#e9d5ff;">(උදා: 00 -5 = අංක 00 පස් වරක් · එක කොටුවකට රු. 100)</div>' +
+              '<div style="font-size:0.8rem; color:#e9d5ff;">(උදා: 01-3 ලබාගෙන ඇත = අංක 01 තුන් වරක් · එක කොටුවකට රු. 100)</div>' +
             '</div>' +
             '<input type="text" id="inputName" class="modal-input" placeholder="ඔබගෙ නම ?" required>' +
             '<input type="tel" id="inputPhone" class="modal-input" placeholder="ඔබගේ වැඩ කරන දුරකතන අංකය" required>' +
@@ -1197,7 +1197,7 @@
           );
         }
 
-        // 00 -5, 01 -2 විදියට
+        // 01-3 ලබාගෙන ඇත, 02-3 ලබාගෙන ඇත
         function groupNumbers(numbers) {
           const counts = {};
           (numbers || []).map(Number).forEach(function (n) {
@@ -1205,7 +1205,7 @@
           });
           return Object.keys(counts).map(Number).sort(function (a, b) { return a - b; }).map(function (n) {
             const label = (n < 10 ? '0' : '') + n;
-            return label + ' -' + counts[n];
+            return label + '-' + counts[n] + ' ලබාගෙන ඇත';
           }).join(', ');
         }
 
