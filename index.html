@@ -76,34 +76,60 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(160deg, #3b0764 0%, #1a0b33 45%, #2e1065 100%) !important;
         overflow: hidden;
         transition: opacity 0.7s ease, visibility 0.7s ease;
+        background:
+          radial-gradient(circle at 50% 106%, rgba(255, 224, 150, 0.95) 0%, rgba(255, 160, 95, 0.55) 20%, rgba(236, 72, 153, 0.2) 42%, transparent 66%),
+          radial-gradient(ellipse 80% 55% at 12% 10%, rgba(192, 132, 252, 0.45), transparent 65%),
+          radial-gradient(ellipse 70% 50% at 88% 24%, rgba(251, 146, 60, 0.22), transparent 60%),
+          linear-gradient(180deg, #1a0b33 0%, #2e1065 26%, #4c1d95 46%, #7e22ce 62%, #db2777 79%, #fb923c 94%, #fde68a 106%) !important;
       }
       .splash::before,
       .splash::after {
         content: "";
         position: absolute;
-        border-radius: 50%;
-        filter: blur(60px);
-        opacity: 0.55;
         pointer-events: none;
       }
       .splash::before {
-        width: 62vmax; height: 62vmax;
-        top: -22vmax; left: -22vmax;
-        background: radial-gradient(circle, rgba(168, 85, 247, 0.65), transparent 70%);
-        animation: splashFloat 8s ease-in-out infinite alternate;
+        width: 74vmax; height: 74vmax;
+        bottom: -44vmax; left: 50%;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 226, 150, 0.8), rgba(255, 165, 95, 0.35) 40%, transparent 70%);
+        filter: blur(30px);
+        animation: sunPulse 5.5s ease-in-out infinite alternate;
       }
       .splash::after {
-        width: 56vmax; height: 56vmax;
-        bottom: -20vmax; right: -20vmax;
-        background: radial-gradient(circle, rgba(124, 58, 237, 0.6), transparent 70%);
-        animation: splashFloat 10s ease-in-out infinite alternate-reverse;
+        width: 62vmax; height: 26vmax;
+        top: 10%; left: -16vmax;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(255, 255, 255, 0.16), transparent 70%);
+        filter: blur(42px);
+        animation: cloudDrift 14s ease-in-out infinite alternate;
       }
-      @keyframes splashFloat {
-        from { transform: translate(0, 0) scale(1); }
-        to   { transform: translate(4vmax, 3vmax) scale(1.14); }
+      .splash-rays {
+        position: absolute;
+        inset: -25%;
+        pointer-events: none;
+        background: repeating-conic-gradient(
+          from 0deg at 50% 108%,
+          rgba(255, 232, 180, 0.11) 0deg 5deg,
+          transparent 5deg 17deg
+        );
+        -webkit-mask-image: radial-gradient(circle at 50% 108%, #000 0%, transparent 64%);
+        mask-image: radial-gradient(circle at 50% 108%, #000 0%, transparent 64%);
+        animation: raysTurn 45s linear infinite;
+      }
+      @keyframes sunPulse {
+        from { transform: translateX(-50%) scale(1); opacity: 0.85; }
+        to   { transform: translateX(-50%) scale(1.08); opacity: 1; }
+      }
+      @keyframes cloudDrift {
+        from { transform: translateX(0); }
+        to   { transform: translateX(12vmax); }
+      }
+      @keyframes raysTurn {
+        to { transform: rotate(360deg); }
       }
       .splash.hidden {
         opacity: 0;
@@ -113,31 +139,38 @@
         position: relative;
         z-index: 2;
         text-align: center;
-        padding: 24px;
-        max-width: 90%;
+        padding: 24px 14px;
+        width: 100%;
+        max-width: 680px;
       }
       .splash-title {
-        margin: 0 0 14px;
+        margin: 0 0 16px;
         font-weight: 900;
-        font-size: clamp(1.6rem, 7vw, 3rem);
-        line-height: 1.3;
-        letter-spacing: 0.03em;
-        background: linear-gradient(100deg, #ffffff 0%, #e9d5ff 20%, #ffffff 40%, #c084fc 60%, #ffffff 80%, #ffffff 100%);
+        font-size: clamp(1.75rem, 7.4vw, 3.1rem);
+        line-height: 1.35;
+        letter-spacing: 0.02em;
+        background: linear-gradient(100deg, #ffffff 0%, #fff7ed 18%, #fde68a 34%, #ffffff 50%, #e9d5ff 68%, #ffffff 86%, #ffffff 100%);
         background-size: 250% auto;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
         color: transparent;
         animation: titleSweep 3s linear infinite, splashIn 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-        filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.7));
+        filter: drop-shadow(0 3px 16px rgba(26, 11, 51, 0.75)) drop-shadow(0 0 22px rgba(255, 220, 150, 0.45));
       }
       .splash-sub {
-        margin: 0;
+        margin: 0 auto;
+        max-width: min(92vw, 620px);
+        padding: 0 8px;
         font-weight: 700;
-        font-size: clamp(1rem, 4vw, 1.5rem);
-        line-height: 1.6;
+        font-size: clamp(0.95rem, 3.9vw, 1.35rem);
+        line-height: 1.75;
         color: #ffffff;
-        text-shadow: 0 0 14px rgba(192, 132, 252, 0.85);
+        text-shadow:
+          0 2px 14px rgba(26, 11, 51, 0.8),
+          0 0 18px rgba(255, 220, 150, 0.4);
+        overflow-wrap: break-word;
+        word-break: normal;
         animation: splashIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s both;
       }
       @keyframes splashIn {
@@ -149,8 +182,9 @@
         width: 140px;
         height: 5px;
         border-radius: 99px;
-        background: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.22);
         overflow: hidden;
+        box-shadow: 0 0 14px rgba(255, 220, 150, 0.35);
         animation: splashIn 1s ease 0.4s both;
       }
       .splash-loader::after {
@@ -159,7 +193,7 @@
         height: 100%;
         width: 40%;
         border-radius: 99px;
-        background: linear-gradient(90deg, #a855f7, #ffffff, #a855f7);
+        background: linear-gradient(90deg, #fde68a, #ffffff, #c084fc);
         animation: loaderMove 1.2s ease-in-out infinite;
       }
       @keyframes loaderMove {
@@ -371,6 +405,23 @@
         padding: 18px 14px;
       }
 
+      .grid-legend {
+        margin: 0 0 12px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #e9d5ff;
+        font-size: clamp(0.68rem, 2.4vw, 0.82rem);
+        font-weight: 600;
+        line-height: 1.65;
+        text-align: center;
+      }
+      .grid-legend strong {
+        color: #ffffff;
+        font-weight: 800;
+      }
+
       .number-grid {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
@@ -398,9 +449,9 @@
         color: #ffffff !important;
         font-family: inherit;
         font-weight: 800;
-        font-size: clamp(1.1rem, 4.3vw, 1.6rem);
-        letter-spacing: 0.05em;
-        min-height: 54px;
+        font-size: clamp(1.05rem, 4.1vw, 1.5rem);
+        letter-spacing: 0.04em;
+        min-height: 58px;
         padding: 10px 2px;
         cursor: pointer;
         text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
@@ -418,25 +469,47 @@
         position: relative;
         z-index: 1;
         line-height: 1;
+        margin-top: -2px;
       }
       .num .num-remain {
         position: absolute;
-        top: 4px;
-        right: 6px;
-        font-size: 0.6rem;
+        top: 3px;
+        right: 3px;
+        font-size: clamp(0.45rem, 1.65vw, 0.58rem);
         font-weight: 800;
-        line-height: 1;
+        line-height: 1.15;
         color: #e9d5ff;
-        opacity: 0.95;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 1px 4px;
+        border-radius: 5px;
         z-index: 2;
         pointer-events: none;
-        text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+        white-space: nowrap;
+        text-shadow: none;
+      }
+      .num .num-taken {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        font-size: clamp(0.45rem, 1.65vw, 0.58rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: #ffffff;
+        background: rgba(124, 58, 237, 0.9);
+        padding: 1px 4px;
+        border-radius: 5px;
+        z-index: 2;
+        pointer-events: none;
+        white-space: nowrap;
+        text-shadow: none;
+        box-shadow: 0 0 7px rgba(124, 58, 237, 0.6);
+        display: none;
       }
       .num .num-sel {
         position: absolute;
-        bottom: 4px;
-        left: 6px;
-        font-size: 0.6rem;
+        bottom: 3px;
+        right: 3px;
+        font-size: clamp(0.52rem, 1.9vw, 0.68rem);
         font-weight: 900;
         line-height: 1;
         color: #ffffff;
@@ -447,18 +520,19 @@
         pointer-events: none;
         box-shadow: 0 0 8px rgba(124, 58, 237, 0.75);
         display: none;
+        text-shadow: none;
       }
       .num.selected .num-sel { display: block; }
       .num .num-minus {
         position: absolute;
-        top: 3px;
+        bottom: 3px;
         left: 3px;
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
         background: #ff4d4d;
         color: #ffffff;
-        font-size: 0.75rem;
+        font-size: 0.8rem;
         font-weight: 900;
         line-height: 1;
         display: none;
@@ -466,7 +540,8 @@
         justify-content: center;
         z-index: 3;
         cursor: pointer;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+        text-shadow: none;
       }
       .num.selected .num-minus { display: flex; }
 
@@ -506,6 +581,14 @@
         pointer-events: none;
         transform: scale(0.98);
         text-shadow: 0 0 8px rgba(34, 224, 122, 0.8);
+      }
+      .num.booked .num-remain {
+        color: #bbf7d0;
+        background: rgba(6, 78, 59, 0.65);
+      }
+      .num.booked .num-taken {
+        background: rgba(22, 163, 74, 0.9);
+        box-shadow: 0 0 7px rgba(34, 224, 122, 0.6);
       }
 
       /* ---------- History ---------- */
@@ -552,7 +635,8 @@
         }
         
         .grid-box, .history-box { padding: 12px 10px; }
-        .num { min-height: 50px; font-size: clamp(1.05rem, 4.6vw, 1.35rem); }
+        .num { min-height: 54px; font-size: clamp(1rem, 4.4vw, 1.3rem); }
+        .num .num-minus { width: 18px; height: 18px; font-size: 0.75rem; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -564,6 +648,7 @@
         .splash-loader,
         .splash::before,
         .splash::after,
+        .splash-rays,
         .splash-loader::after {
           animation: none;
         }
@@ -730,9 +815,10 @@
 
     <!-- 0) Splash / Preloader -->
     <div id="splash" class="splash" aria-hidden="true">
+      <div class="splash-rays"></div>
       <div class="splash-inner">
         <h1 class="splash-title">සුබ දවසක් වේවා හැමොමට</h1>
-        <p class="splash-sub">එකතු වන්න අපිත් එක්ක. හොර වංචා නැ</p>
+        <p class="splash-sub">එකතූ වන්න අපිත් එක්ක හොර වංචා නැතුව දිනන්න</p>
         <div class="splash-loader"></div>
       </div>
     </div>
@@ -765,6 +851,11 @@
 
       <!-- 3) Number grid 00–99 -->
       <section class="grid-box" id="numberGridContainer" style="display: none;" aria-label="අංක 00 සිට 99 දක්වා">
+        <div class="grid-legend">
+          උදා: කොටුවේ <strong>"ඉතිරි 3"</strong> පෙන්වයි නම් තව කොටු 3 ක් ගත හැක ·
+          <strong>"ගත් 2"</strong> නම් දැනටමත් 2 වතාවක් ගෙන ඇත ·
+          <strong>"×2"</strong> නම් ඔබ තෝරාගෙන ඇත.
+        </div>
         <div class="number-grid" id="numberGrid"></div>
         <button id="bookTriggerBtn" class="book-trigger-btn">තෝරාගත් අංක වෙන් කරගන්න</button>
       </section>
@@ -875,6 +966,7 @@
           btn.innerHTML =
             '<span class="num-minus" aria-hidden="true">−</span>' +
             '<span class="num-remain"></span>' +
+            '<span class="num-taken"></span>' +
             '<span class="num-label">' + label + '</span>' +
             '<span class="num-sel"></span>';
           btn.addEventListener('click', function (e) {
@@ -896,13 +988,21 @@
           const sel = selQty[num] || 0;
           const remaining = MAX_PER_NUM - taken;
           const remainEl = btn.querySelector('.num-remain');
+          const takenEl = btn.querySelector('.num-taken');
           const selEl = btn.querySelector('.num-sel');
 
           btn.classList.toggle('booked', taken >= MAX_PER_NUM);
           btn.classList.toggle('partial', taken > 0 && taken < MAX_PER_NUM);
           btn.classList.toggle('selected', sel > 0);
 
-          remainEl.textContent = (taken >= MAX_PER_NUM) ? '' : String(remaining);
+          remainEl.textContent = 'ඉතිරි ' + remaining;
+          if (taken > 0) {
+            takenEl.textContent = 'ගත් ' + taken;
+            takenEl.style.display = 'block';
+          } else {
+            takenEl.textContent = '';
+            takenEl.style.display = 'none';
+          }
           selEl.textContent = (sel > 0) ? ('×' + sel) : '';
         }
 
@@ -967,14 +1067,16 @@
         };
 
         window.proceedToForm = function () {
-          const totalSelected = getTotalSelected();
-          const total = totalSelected * 100;
-          const nums = Object.keys(selQty).map(Number).sort(function (a, b) { return a - b; });
-          const numsStr = nums.map(function (n) {
-            const label = (n < 10 ? '0' : '') + n;
-            const q = selQty[n];
-            return q > 1 ? (label + ' ×' + q) : label;
-          }).join(', ');
+          const numbersFlat = [];
+          Object.keys(selQty).forEach(function (k) {
+            const num = Number(k);
+            const q = selQty[k];
+            for (let i = 0; i < q; i++) numbersFlat.push(num);
+          });
+          if (numbersFlat.length === 0) { closeModal(); return; }
+
+          const total = numbersFlat.length * 100;
+          const numsStr = groupNumbers(numbersFlat);
 
           openModal(
             '<h2 class="modal-title" style="font-size:1.1rem; color:#e9d5ff;">පහල තොරතුරු ඇතුලත් කරන්න කරුණා කරලා</h2>' +
@@ -1048,7 +1150,7 @@
           });
           return Object.keys(counts).map(Number).sort(function (a, b) { return a - b; }).map(function (n) {
             const label = (n < 10 ? '0' : '') + n;
-            return counts[n] > 1 ? (label + ' ×' + counts[n]) : label;
+            return counts[n] > 1 ? (label + ' (' + counts[n] + ' වරක්)') : label;
           }).join(', ');
         }
 
