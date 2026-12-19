@@ -27,6 +27,7 @@
         --text-white: #ffffff;
         --green: #22e07a;
         --green-bright: #4ade80;
+        --red: #ff4d4d;
         
         color-scheme: light only !important;
       }
@@ -331,7 +332,6 @@
         overflow: hidden;
       }
 
-      /* නැවත පටන් ගන්න බටන් එක */
       .reset-btn {
         background: rgba(255, 255, 255, 0.15) !important;
         border: 1px solid var(--purple-light);
@@ -406,21 +406,19 @@
       }
 
       .grid-legend {
-        margin: 0 0 12px;
-        padding: 8px 10px;
+        margin: 0 0 14px;
+        padding: 10px 12px;
         border-radius: 10px;
         background: rgba(255, 255, 255, 0.07) !important;
         border: 1px solid rgba(255, 255, 255, 0.16);
         color: #e9d5ff;
-        font-size: clamp(0.68rem, 2.4vw, 0.82rem);
+        font-size: clamp(0.72rem, 2.6vw, 0.86rem);
         font-weight: 600;
-        line-height: 1.65;
+        line-height: 1.75;
         text-align: center;
       }
-      .grid-legend strong {
-        color: #ffffff;
-        font-weight: 800;
-      }
+      .grid-legend strong { color: #ffffff; font-weight: 800; }
+      .grid-legend .lg-red { color: #ff8080; font-weight: 800; }
 
       .number-grid {
         display: grid;
@@ -438,21 +436,20 @@
       .num {
         position: relative;
         overflow: hidden;
-        aspect-ratio: 1 / 1;
         display: flex;
         align-items: center;
         justify-content: center;
         appearance: none;
         border: 1.5px solid rgba(255, 255, 255, 0.4);
-        border-radius: 12px;
+        border-radius: 14px;
         background: rgba(0, 0, 0, 0.2) !important;
         color: #ffffff !important;
         font-family: inherit;
         font-weight: 800;
-        font-size: clamp(1.05rem, 4.1vw, 1.5rem);
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
         letter-spacing: 0.04em;
-        min-height: 58px;
-        padding: 10px 2px;
+        min-height: 92px;
+        padding: 38px 4px 14px;
         cursor: pointer;
         text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
         box-shadow:
@@ -464,75 +461,92 @@
         touch-action: manipulation;
       }
 
-      /* number label + badges */
+      .num-meta {
+        position: absolute;
+        top: 5px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .num-remain,
+      .num-taken {
+        font-size: clamp(0.58rem, 2.1vw, 0.7rem);
+        font-weight: 800;
+        line-height: 1.25;
+        padding: 1px 6px;
+        border-radius: 6px;
+        white-space: nowrap;
+        text-shadow: none;
+        letter-spacing: 0;
+      }
+      .num-remain {
+        color: #e9d5ff;
+        background: rgba(0, 0, 0, 0.55);
+      }
+      .num-taken {
+        color: #ffffff;
+        background: rgba(124, 58, 237, 0.92);
+        box-shadow: 0 0 7px rgba(124, 58, 237, 0.55);
+        display: none;
+      }
+
+      .num-q {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(2rem, 8vw, 2.6rem);
+        font-weight: 900;
+        line-height: 1;
+        color: #ff6b6b;
+        text-shadow: 0 0 14px rgba(255, 77, 77, 0.85);
+        z-index: 1;
+        pointer-events: none;
+      }
+
       .num .num-label {
         position: relative;
         z-index: 1;
         line-height: 1;
-        margin-top: -2px;
       }
-      .num .num-remain {
-        position: absolute;
-        top: 3px;
-        right: 3px;
-        font-size: clamp(0.45rem, 1.65vw, 0.58rem);
-        font-weight: 800;
-        line-height: 1.15;
-        color: #e9d5ff;
-        background: rgba(0, 0, 0, 0.5);
-        padding: 1px 4px;
-        border-radius: 5px;
-        z-index: 2;
-        pointer-events: none;
-        white-space: nowrap;
-        text-shadow: none;
-      }
-      .num .num-taken {
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        font-size: clamp(0.45rem, 1.65vw, 0.58rem);
-        font-weight: 800;
-        line-height: 1.15;
-        color: #ffffff;
-        background: rgba(124, 58, 237, 0.9);
-        padding: 1px 4px;
-        border-radius: 5px;
-        z-index: 2;
-        pointer-events: none;
-        white-space: nowrap;
-        text-shadow: none;
-        box-shadow: 0 0 7px rgba(124, 58, 237, 0.6);
-        display: none;
-      }
+
       .num .num-sel {
         position: absolute;
-        bottom: 3px;
-        right: 3px;
-        font-size: clamp(0.52rem, 1.9vw, 0.68rem);
+        bottom: 4px;
+        right: 4px;
+        font-size: clamp(0.62rem, 2.3vw, 0.8rem);
         font-weight: 900;
         line-height: 1;
         color: #ffffff;
         background: var(--violet);
-        padding: 2px 5px;
-        border-radius: 6px;
-        z-index: 2;
+        padding: 3px 6px;
+        border-radius: 7px;
+        z-index: 3;
         pointer-events: none;
         box-shadow: 0 0 8px rgba(124, 58, 237, 0.75);
         display: none;
         text-shadow: none;
       }
       .num.selected .num-sel { display: block; }
+
       .num .num-minus {
         position: absolute;
-        bottom: 3px;
-        left: 3px;
-        width: 20px;
-        height: 20px;
+        bottom: 4px;
+        left: 4px;
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
         background: #ff4d4d;
         color: #ffffff;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         font-weight: 900;
         line-height: 1;
         display: none;
@@ -561,7 +575,7 @@
       
       .num.selected {
         background: rgba(168, 85, 247, 0.4) !important;
-        transform: scale(1.05);
+        transform: scale(1.04);
         z-index: 2;
       }
 
@@ -572,23 +586,35 @@
           inset 0 0 10px rgba(255, 255, 255, 0.12);
       }
 
+      /* 5ම අවසන් → රතු + ප්‍රශ්නාර්තය */
       .num.booked {
-        border-color: var(--green);
-        color: var(--green) !important;
-        background: rgba(34, 224, 122, 0.1) !important;
-        box-shadow: 0 0 15px rgba(34, 224, 122, 0.4), inset 0 0 10px rgba(34, 224, 122, 0.2);
+        border-color: var(--red);
+        color: var(--red) !important;
+        background: rgba(255, 77, 77, 0.13) !important;
+        box-shadow:
+          0 0 18px rgba(255, 77, 77, 0.5),
+          inset 0 0 14px rgba(255, 77, 77, 0.25);
         cursor: not-allowed;
         pointer-events: none;
-        transform: scale(0.98);
-        text-shadow: 0 0 8px rgba(34, 224, 122, 0.8);
+        text-shadow: 0 0 8px rgba(255, 77, 77, 0.7);
       }
-      .num.booked .num-remain {
-        color: #bbf7d0;
-        background: rgba(6, 78, 59, 0.65);
-      }
+      .num.booked .num-q { display: flex; }
       .num.booked .num-taken {
-        background: rgba(22, 163, 74, 0.9);
-        box-shadow: 0 0 7px rgba(34, 224, 122, 0.6);
+        background: rgba(220, 38, 38, 0.95);
+        box-shadow: 0 0 8px rgba(255, 77, 77, 0.6);
+        display: block;
+      }
+      .num.booked .num-remain { display: none; }
+      .num.booked .num-label {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #fecaca;
+        opacity: 0.95;
+        letter-spacing: 0.04em;
       }
 
       /* ---------- History ---------- */
@@ -600,8 +626,17 @@
         line-height: 1.6;
         color: #ffffff !important;
         text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
-        margin-bottom: 15px;
+        margin-bottom: 8px;
       }
+      .history-help {
+        text-align: center;
+        color: #d8b4fe;
+        font-size: clamp(0.7rem, 2.4vw, 0.82rem);
+        font-weight: 600;
+        line-height: 1.6;
+        margin: 0 0 14px;
+      }
+      .history-help strong { color: #ffffff; font-weight: 800; }
 
       .history-body {
         min-height: 30px;
@@ -612,6 +647,11 @@
 
       @media (max-width: 480px) {
         body { padding: 12px 10px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+        .number-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+        }
         
         .header-box { 
           padding: 15px 12px; 
@@ -635,8 +675,10 @@
         }
         
         .grid-box, .history-box { padding: 12px 10px; }
-        .num { min-height: 54px; font-size: clamp(1rem, 4.4vw, 1.3rem); }
-        .num .num-minus { width: 18px; height: 18px; font-size: 0.75rem; }
+        .num { min-height: 96px; font-size: clamp(1.3rem, 5.6vw, 1.6rem); padding: 40px 4px 16px; }
+        .num-remain, .num-taken { font-size: 0.62rem; padding: 1px 6px; }
+        .num .num-minus { width: 24px; height: 24px; font-size: 0.9rem; }
+        .num.booked .num-label { font-size: 0.74rem; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -852,9 +894,10 @@
       <!-- 3) Number grid 00–99 -->
       <section class="grid-box" id="numberGridContainer" style="display: none;" aria-label="අංක 00 සිට 99 දක්වා">
         <div class="grid-legend">
-          උදා: කොටුවේ <strong>"ඉතිරි 3"</strong> පෙන්වයි නම් තව කොටු 3 ක් ගත හැක ·
-          <strong>"ගත් 2"</strong> නම් දැනටමත් 2 වතාවක් ගෙන ඇත ·
-          <strong>"×2"</strong> නම් ඔබ තෝරාගෙන ඇත.
+          උදා: <strong>"ඉතිරි 5"</strong> = තව 5ක් ගත හැක ·
+          <strong>"ගත් 2"</strong> + <strong>"ඉතිරි 3"</strong> = 2 වරක් ගෙන ඇත ·
+          <span class="lg-red">රතු "?"</span> = 5ම අවසන් ·
+          <strong>"×2"</strong> = ඔබ තෝරාගෙන ඇත
         </div>
         <div class="number-grid" id="numberGrid"></div>
         <button id="bookTriggerBtn" class="book-trigger-btn">තෝරාගත් අංක වෙන් කරගන්න</button>
@@ -863,6 +906,7 @@
       <!-- 4) History -->
       <section class="history-box">
         <h2 class="history-title">දැනටමත් අංක ලබාගෙන ඇති අය</h2>
+        <p class="history-help">උදා: <strong>00 -5</strong> = අංක 00 පස් වරක් ගෙන ඇත</p>
         <div class="history-body" id="historyBody"></div>
       </section>
 
@@ -896,7 +940,6 @@
         let bookings = [];
         try { bookings = JSON.parse(localStorage.getItem('dimuwa_bookings')) || []; } catch (e) { bookings = []; }
 
-        // gridState[num] = how many times this number has been taken (0..5), derived from bookings
         function computeGridFromBookings() {
           const arr = Array(100).fill(0);
           bookings.forEach(function (b) {
@@ -912,7 +955,7 @@
 
         let gridState = computeGridFromBookings();
         let isGridRevealed = false;
-        let selQty = {}; // num -> qty selected in current session
+        let selQty = {};
 
         const grid = document.getElementById("numberGrid");
         const historyBody = document.getElementById("historyBody");
@@ -965,8 +1008,11 @@
           btn.style.animationDelay = (i * 0.015) + "s";
           btn.innerHTML =
             '<span class="num-minus" aria-hidden="true">−</span>' +
-            '<span class="num-remain"></span>' +
-            '<span class="num-taken"></span>' +
+            '<span class="num-meta">' +
+              '<span class="num-remain"></span>' +
+              '<span class="num-taken"></span>' +
+            '</span>' +
+            '<span class="num-q" aria-hidden="true">?</span>' +
             '<span class="num-label">' + label + '</span>' +
             '<span class="num-sel"></span>';
           btn.addEventListener('click', function (e) {
@@ -991,17 +1037,25 @@
           const takenEl = btn.querySelector('.num-taken');
           const selEl = btn.querySelector('.num-sel');
 
-          btn.classList.toggle('booked', taken >= MAX_PER_NUM);
-          btn.classList.toggle('partial', taken > 0 && taken < MAX_PER_NUM);
+          const isFull = taken >= MAX_PER_NUM;
+          btn.classList.toggle('booked', isFull);
+          btn.classList.toggle('partial', taken > 0 && !isFull);
           btn.classList.toggle('selected', sel > 0);
 
-          remainEl.textContent = 'ඉතිරි ' + remaining;
-          if (taken > 0) {
-            takenEl.textContent = 'ගත් ' + taken;
+          if (isFull) {
+            remainEl.style.display = 'none';
             takenEl.style.display = 'block';
+            takenEl.textContent = 'ගත් 5';
           } else {
-            takenEl.textContent = '';
-            takenEl.style.display = 'none';
+            remainEl.style.display = 'block';
+            remainEl.textContent = 'ඉතිරි ' + remaining;
+            if (taken > 0) {
+              takenEl.style.display = 'block';
+              takenEl.textContent = 'ගත් ' + taken;
+            } else {
+              takenEl.style.display = 'none';
+              takenEl.textContent = '';
+            }
           }
           selEl.textContent = (sel > 0) ? ('×' + sel) : '';
         }
@@ -1083,7 +1137,7 @@
             '<div style="background:rgba(168,85,247,0.2) !important; border:1px solid var(--purple-bright); border-radius:10px; padding:12px; margin-bottom:15px;">' +
               '<div style="color:var(--purple-light); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ' + numsStr + '</div>' +
               '<div style="color:var(--green); font-size:1.2rem; font-weight:800;">මුළු මුදල: රු. ' + total + '.00</div>' +
-              '<div style="font-size:0.85rem; color:#e9d5ff;">(එක කොටුවකට රු. 100 බැගින්)</div>' +
+              '<div style="font-size:0.8rem; color:#e9d5ff;">(උදා: 00 -5 = අංක 00 පස් වරක් · එක කොටුවකට රු. 100)</div>' +
             '</div>' +
             '<input type="text" id="inputName" class="modal-input" placeholder="ඔබගෙ නම ?" required>' +
             '<input type="tel" id="inputPhone" class="modal-input" placeholder="ඔබගේ වැඩ කරන දුරකතන අංකය" required>' +
@@ -1143,6 +1197,7 @@
           );
         }
 
+        // 00 -5, 01 -2 විදියට
         function groupNumbers(numbers) {
           const counts = {};
           (numbers || []).map(Number).forEach(function (n) {
@@ -1150,7 +1205,7 @@
           });
           return Object.keys(counts).map(Number).sort(function (a, b) { return a - b; }).map(function (n) {
             const label = (n < 10 ? '0' : '') + n;
-            return counts[n] > 1 ? (label + ' (' + counts[n] + ' වරක්)') : label;
+            return label + ' -' + counts[n];
           }).join(', ');
         }
 
