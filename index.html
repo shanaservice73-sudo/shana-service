@@ -68,6 +68,105 @@
         gap: 18px;
       }
 
+      /* ---------- Splash / Preloader ---------- */
+      .splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(160deg, #3b0764 0%, #1a0b33 45%, #2e1065 100%) !important;
+        overflow: hidden;
+        transition: opacity 0.7s ease, visibility 0.7s ease;
+      }
+      .splash::before,
+      .splash::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .splash::before {
+        width: 62vmax; height: 62vmax;
+        top: -22vmax; left: -22vmax;
+        background: radial-gradient(circle, rgba(168, 85, 247, 0.65), transparent 70%);
+        animation: splashFloat 8s ease-in-out infinite alternate;
+      }
+      .splash::after {
+        width: 56vmax; height: 56vmax;
+        bottom: -20vmax; right: -20vmax;
+        background: radial-gradient(circle, rgba(124, 58, 237, 0.6), transparent 70%);
+        animation: splashFloat 10s ease-in-out infinite alternate-reverse;
+      }
+      @keyframes splashFloat {
+        from { transform: translate(0, 0) scale(1); }
+        to   { transform: translate(4vmax, 3vmax) scale(1.14); }
+      }
+      .splash.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .splash-inner {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 24px;
+        max-width: 90%;
+      }
+      .splash-title {
+        margin: 0 0 14px;
+        font-weight: 900;
+        font-size: clamp(1.6rem, 7vw, 3rem);
+        line-height: 1.3;
+        letter-spacing: 0.03em;
+        background: linear-gradient(100deg, #ffffff 0%, #e9d5ff 20%, #ffffff 40%, #c084fc 60%, #ffffff 80%, #ffffff 100%);
+        background-size: 250% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: titleSweep 3s linear infinite, splashIn 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.7));
+      }
+      .splash-sub {
+        margin: 0;
+        font-weight: 700;
+        font-size: clamp(1rem, 4vw, 1.5rem);
+        line-height: 1.6;
+        color: #ffffff;
+        text-shadow: 0 0 14px rgba(192, 132, 252, 0.85);
+        animation: splashIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s both;
+      }
+      @keyframes splashIn {
+        from { opacity: 0; transform: translateY(24px) scale(0.94); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .splash-loader {
+        margin: 30px auto 0;
+        width: 140px;
+        height: 5px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+        animation: splashIn 1s ease 0.4s both;
+      }
+      .splash-loader::after {
+        content: "";
+        display: block;
+        height: 100%;
+        width: 40%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #a855f7, #ffffff, #a855f7);
+        animation: loaderMove 1.2s ease-in-out infinite;
+      }
+      @keyframes loaderMove {
+        0%   { transform: translateX(-120%); }
+        100% { transform: translateX(320%); }
+      }
+
       /* ---------- Header (දම්පාට) ---------- */
       .header-box {
         position: relative;
@@ -299,9 +398,9 @@
         color: #ffffff !important;
         font-family: inherit;
         font-weight: 800;
-        font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+        font-size: clamp(1.1rem, 4.3vw, 1.6rem);
         letter-spacing: 0.05em;
-        min-height: 48px;
+        min-height: 54px;
         padding: 10px 2px;
         cursor: pointer;
         text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
@@ -313,6 +412,63 @@
         transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
         touch-action: manipulation;
       }
+
+      /* number label + badges */
+      .num .num-label {
+        position: relative;
+        z-index: 1;
+        line-height: 1;
+      }
+      .num .num-remain {
+        position: absolute;
+        top: 4px;
+        right: 6px;
+        font-size: 0.6rem;
+        font-weight: 800;
+        line-height: 1;
+        color: #e9d5ff;
+        opacity: 0.95;
+        z-index: 2;
+        pointer-events: none;
+        text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+      }
+      .num .num-sel {
+        position: absolute;
+        bottom: 4px;
+        left: 6px;
+        font-size: 0.6rem;
+        font-weight: 900;
+        line-height: 1;
+        color: #ffffff;
+        background: var(--violet);
+        padding: 2px 5px;
+        border-radius: 6px;
+        z-index: 2;
+        pointer-events: none;
+        box-shadow: 0 0 8px rgba(124, 58, 237, 0.75);
+        display: none;
+      }
+      .num.selected .num-sel { display: block; }
+      .num .num-minus {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ff4d4d;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 900;
+        line-height: 1;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      }
+      .num.selected .num-minus { display: flex; }
 
       @keyframes numIn {
         from { opacity: 0; transform: translateY(10px) scale(0.92); }
@@ -332,6 +488,13 @@
         background: rgba(168, 85, 247, 0.4) !important;
         transform: scale(1.05);
         z-index: 2;
+      }
+
+      .num.partial {
+        border-color: rgba(192, 132, 252, 0.95);
+        box-shadow:
+          0 0 12px rgba(168, 85, 247, 0.35),
+          inset 0 0 10px rgba(255, 255, 255, 0.12);
       }
 
       .num.booked {
@@ -389,13 +552,19 @@
         }
         
         .grid-box, .history-box { padding: 12px 10px; }
-        .num { min-height: 42px; font-size: 0.95rem; }
+        .num { min-height: 50px; font-size: clamp(1.05rem, 4.6vw, 1.35rem); }
       }
 
       @media (prefers-reduced-motion: reduce) {
         .site-title,
         .dp-ring,
-        .num {
+        .num,
+        .splash-title,
+        .splash-sub,
+        .splash-loader,
+        .splash::before,
+        .splash::after,
+        .splash-loader::after {
           animation: none;
         }
         .num { opacity: 1; }
@@ -558,6 +727,16 @@
     </style>
   </head>
   <body>
+
+    <!-- 0) Splash / Preloader -->
+    <div id="splash" class="splash" aria-hidden="true">
+      <div class="splash-inner">
+        <h1 class="splash-title">සුබ දවසක් වේවා හැමොමට</h1>
+        <p class="splash-sub">එකතු වන්න අපිත් එක්ක. හොර වංචා නැ</p>
+        <div class="splash-loader"></div>
+      </div>
+    </div>
+
     <main class="wrap">
 
       <!-- 1) Header -->
@@ -605,22 +784,44 @@
 
     <script>
       (function () {
-        // දත්ත Save වෙන තැන (Refresh වුනත් මැකෙන්නේ නෑ)
-        let savedGridState = JSON.parse(localStorage.getItem('dimuwa_gridState')) || Array(100).fill('available');
-        
-        // කලින් Select කරලා තිබ්බ ඒවා ආයේ Available කරන්න ඕනි Refresh වෙද්දී
-        for(let i=0; i<100; i++) {
-            if (savedGridState[i] === 'selected') {
-                savedGridState[i] = 'available';
-            }
+        // ---------- Splash ----------
+        const splash = document.getElementById('splash');
+        if (splash) {
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+          setTimeout(function () {
+            splash.classList.add('hidden');
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            setTimeout(function () {
+              if (splash.parentNode) splash.parentNode.removeChild(splash);
+            }, 800);
+          }, 2800);
         }
-        let gridState = savedGridState;
-        
-        let bookings = JSON.parse(localStorage.getItem('dimuwa_bookings')) || []; 
-        
-        let isGridRevealed = false; 
-        
-        let selectedNumbers = []; 
+
+        const MAX_PER_NUM = 5;
+
+        // ---------- Load bookings ----------
+        let bookings = [];
+        try { bookings = JSON.parse(localStorage.getItem('dimuwa_bookings')) || []; } catch (e) { bookings = []; }
+
+        // gridState[num] = how many times this number has been taken (0..5), derived from bookings
+        function computeGridFromBookings() {
+          const arr = Array(100).fill(0);
+          bookings.forEach(function (b) {
+            (b.numbers || []).forEach(function (num) {
+              const n = Number(num);
+              if (n >= 0 && n <= 99) {
+                arr[n] = Math.min(MAX_PER_NUM, arr[n] + 1);
+              }
+            });
+          });
+          return arr;
+        }
+
+        let gridState = computeGridFromBookings();
+        let isGridRevealed = false;
+        let selQty = {}; // num -> qty selected in current session
 
         const grid = document.getElementById("numberGrid");
         const historyBody = document.getElementById("historyBody");
@@ -631,13 +832,11 @@
         const numberGridContainer = document.getElementById("numberGridContainer");
         const resetBtn = document.getElementById("resetBtn");
 
-        // දත්ත Save කරන ෆන්ක්ෂන් එක
         function saveState() {
           localStorage.setItem('dimuwa_gridState', JSON.stringify(gridState));
           localStorage.setItem('dimuwa_bookings', JSON.stringify(bookings));
         }
 
-        // Grid එක පෙන්නන/හංගන ලොජික් එක
         function applyGridVisibility() {
           if (isGridRevealed) {
             numberGridContainer.style.display = 'block';
@@ -648,69 +847,96 @@
           }
         }
 
-        revealGridBtn.addEventListener('click', () => {
+        revealGridBtn.addEventListener('click', function () {
           isGridRevealed = true;
           applyGridVisibility();
         });
 
-        // නැවත පටන් ගන්න බටන් එකේ ලොජික් එක
-        resetBtn.addEventListener('click', () => {
+        resetBtn.addEventListener('click', function () {
           const pwd = prompt("මුරපදය ඇතුලත් කරන්න");
           if (pwd === "555") {
             localStorage.removeItem('dimuwa_gridState');
             localStorage.removeItem('dimuwa_bookings');
-            location.reload(); // වෙබ් එක රීෆ්‍රෙශ් වෙනවා
+            location.reload();
           } else if (pwd !== null) {
             alert("මුරපදය වැරදියි!");
           }
         });
 
-        // Grid එක හදන කොටස
+        // ---------- Build grid ----------
         const fragment = document.createDocumentFragment();
         for (let i = 0; i <= 99; i++) {
-          let label = (i < 10 ? "0" : "") + i;
-          let btn = document.createElement("button");
+          const label = (i < 10 ? "0" : "") + i;
+          const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "num";
-          btn.textContent = label;
           btn.dataset.num = i;
-          btn.style.animationDelay = (i * 0.015) + "s"; 
-          
-          // කලින් Book කරලා තියෙනවා නම් ඒවා කොළ පාට කරන්න
-          if (gridState[i] === 'booked') {
-            btn.classList.add('booked');
-          }
-          
-          btn.addEventListener('click', () => handleNumberClick(i));
+          btn.style.animationDelay = (i * 0.015) + "s";
+          btn.innerHTML =
+            '<span class="num-minus" aria-hidden="true">−</span>' +
+            '<span class="num-remain"></span>' +
+            '<span class="num-label">' + label + '</span>' +
+            '<span class="num-sel"></span>';
+          btn.addEventListener('click', function (e) {
+            if (e.target && e.target.classList && e.target.classList.contains('num-minus')) {
+              e.stopPropagation();
+              decrementNum(i);
+            } else {
+              incrementNum(i);
+            }
+          });
           fragment.appendChild(btn);
         }
         grid.appendChild(fragment);
 
-        // පේජ් එක ලෝඩ් වෙද්දී දත්ත පෙන්නන්න
-        applyGridVisibility();
-        renderHistory();
+        function refreshBox(num) {
+          const btn = grid.querySelector('[data-num="' + num + '"]');
+          if (!btn) return;
+          const taken = gridState[num];
+          const sel = selQty[num] || 0;
+          const remaining = MAX_PER_NUM - taken;
+          const remainEl = btn.querySelector('.num-remain');
+          const selEl = btn.querySelector('.num-sel');
 
-        function handleNumberClick(num) {
-          const btn = grid.querySelector(`[data-num="${num}"]`);
-          if (gridState[num] === 'booked') return;
+          btn.classList.toggle('booked', taken >= MAX_PER_NUM);
+          btn.classList.toggle('partial', taken > 0 && taken < MAX_PER_NUM);
+          btn.classList.toggle('selected', sel > 0);
 
-          if (gridState[num] === 'available') {
-            gridState[num] = 'selected';
-            selectedNumbers.push(num);
-            btn.classList.add('selected');
-          } else if (gridState[num] === 'selected') {
-            gridState[num] = 'available';
-            selectedNumbers = selectedNumbers.filter(n => n !== num);
-            btn.classList.remove('selected');
-          }
+          remainEl.textContent = (taken >= MAX_PER_NUM) ? '' : String(remaining);
+          selEl.textContent = (sel > 0) ? ('×' + sel) : '';
+        }
 
+        for (let i = 0; i < 100; i++) refreshBox(i);
+
+        function incrementNum(num) {
+          if (gridState[num] >= MAX_PER_NUM) return;
+          const sel = selQty[num] || 0;
+          if (sel >= MAX_PER_NUM - gridState[num]) return;
+          selQty[num] = sel + 1;
+          refreshBox(num);
           updateTriggerBtn();
         }
 
+        function decrementNum(num) {
+          const sel = selQty[num] || 0;
+          if (sel <= 0) return;
+          if (sel === 1) delete selQty[num];
+          else selQty[num] = sel - 1;
+          refreshBox(num);
+          updateTriggerBtn();
+        }
+
+        function getTotalSelected() {
+          let total = 0;
+          for (const k in selQty) total += selQty[k];
+          return total;
+        }
+
         function updateTriggerBtn() {
-          if (selectedNumbers.length > 0) {
+          const total = getTotalSelected();
+          if (total > 0) {
             bookTriggerBtn.style.display = 'block';
-            bookTriggerBtn.textContent = `තෝරාගත් අංක වෙන් කරගන්න (${selectedNumbers.length})`;
+            bookTriggerBtn.textContent = 'තෝරාගත් අංක වෙන් කරගන්න (' + total + ')';
           } else {
             bookTriggerBtn.style.display = 'none';
           }
@@ -725,46 +951,48 @@
           modalOverlay.classList.remove('active');
         }
 
-        bookTriggerBtn.addEventListener('click', () => {
-          openModal(`
-            <h2 class="modal-title">ඔබ ඔය අංකය/අංක ටික ලාබා ගන්නවද?</h2>
-            <button class="modal-btn btn-yes" onclick="window.proceedToForm()">ඔවු මම ලාබා ගන්නවා</button>
-            <button class="modal-btn btn-no" onclick="window.cancelSelection()">නැහැ</button>
-          `);
+        bookTriggerBtn.addEventListener('click', function () {
+          openModal(
+            '<h2 class="modal-title">ඔබ ඔය අංකය/අංක ටික ලාබා ගන්නවද?</h2>' +
+            '<button class="modal-btn btn-yes" onclick="window.proceedToForm()">ඔවු මම ලාබා ගන්නවා</button>' +
+            '<button class="modal-btn btn-no" onclick="window.cancelSelection()">නැහැ</button>'
+          );
         });
 
-        window.cancelSelection = function() {
-          selectedNumbers.forEach(num => {
-            gridState[num] = 'available';
-            const btn = grid.querySelector(`[data-num="${num}"]`);
-            if (btn) btn.classList.remove('selected');
-          });
-          selectedNumbers = [];
+        window.cancelSelection = function () {
+          selQty = {};
+          for (let i = 0; i < 100; i++) refreshBox(i);
           updateTriggerBtn();
           closeModal();
         };
 
-        window.proceedToForm = function() {
-          const total = selectedNumbers.length * 100;
-          const numsStr = selectedNumbers.sort((a,b)=>a-b).map(n => (n<10?'0':'')+n).join(', ');
-          
-          openModal(`
-            <h2 class="modal-title" style="font-size:1.1rem; color:#e9d5ff;">පහල තොරතුරු ඇතුලත් කරන්න කරුණා කරලා</h2>
-            <div style="background:rgba(168,85,247,0.2) !important; border:1px solid var(--purple-bright); border-radius:10px; padding:12px; margin-bottom:15px;">
-              <div style="color:var(--purple-light); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ${numsStr}</div>
-              <div style="color:var(--green); font-size:1.2rem; font-weight:800;">මුළු මුදල: රු. ${total}.00</div>
-              <div style="font-size:0.85rem; color:#e9d5ff;">(එක කොටුවකට රු. 100 බැගින්)</div>
-            </div>
-            <input type="text" id="inputName" class="modal-input" placeholder="ඔබගෙ නම ?" required>
-            <input type="tel" id="inputPhone" class="modal-input" placeholder="ඔබගේ වැඩ කරන දුරකතන අංකය" required>
-            <button class="modal-btn btn-yes" style="margin-top:5px;" onclick="window.submitBooking()">අංක ටික ලාබා ගැනිම සදහා ඔබන්න</button>
-            <button class="modal-btn btn-no" style="background:transparent !important; color:#e9d5ff !important; box-shadow:none;" onclick="window.closeModalGlobal()">අවලංගු කරන්න</button>
-          `);
+        window.proceedToForm = function () {
+          const totalSelected = getTotalSelected();
+          const total = totalSelected * 100;
+          const nums = Object.keys(selQty).map(Number).sort(function (a, b) { return a - b; });
+          const numsStr = nums.map(function (n) {
+            const label = (n < 10 ? '0' : '') + n;
+            const q = selQty[n];
+            return q > 1 ? (label + ' ×' + q) : label;
+          }).join(', ');
+
+          openModal(
+            '<h2 class="modal-title" style="font-size:1.1rem; color:#e9d5ff;">පහල තොරතුරු ඇතුලත් කරන්න කරුණා කරලා</h2>' +
+            '<div style="background:rgba(168,85,247,0.2) !important; border:1px solid var(--purple-bright); border-radius:10px; padding:12px; margin-bottom:15px;">' +
+              '<div style="color:var(--purple-light); font-weight:700; margin-bottom:5px; word-break:break-word;">අංක: ' + numsStr + '</div>' +
+              '<div style="color:var(--green); font-size:1.2rem; font-weight:800;">මුළු මුදල: රු. ' + total + '.00</div>' +
+              '<div style="font-size:0.85rem; color:#e9d5ff;">(එක කොටුවකට රු. 100 බැගින්)</div>' +
+            '</div>' +
+            '<input type="text" id="inputName" class="modal-input" placeholder="ඔබගෙ නම ?" required>' +
+            '<input type="tel" id="inputPhone" class="modal-input" placeholder="ඔබගේ වැඩ කරන දුරකතන අංකය" required>' +
+            '<button class="modal-btn btn-yes" style="margin-top:5px;" onclick="window.submitBooking()">අංක ටික ලාබා ගැනිම සදහා ඔබන්න</button>' +
+            '<button class="modal-btn btn-no" style="background:transparent !important; color:#e9d5ff !important; box-shadow:none;" onclick="window.closeModalGlobal()">අවලංගු කරන්න</button>'
+          );
         };
 
         window.closeModalGlobal = closeModal;
 
-        window.submitBooking = function() {
+        window.submitBooking = function () {
           const name = document.getElementById('inputName').value.trim();
           const phone = document.getElementById('inputPhone').value.trim();
 
@@ -773,86 +1001,91 @@
             return;
           }
 
-          const total = selectedNumbers.length * 100;
+          const numbersFlat = [];
+          Object.keys(selQty).forEach(function (k) {
+            const num = Number(k);
+            const q = selQty[k];
+            for (let i = 0; i < q; i++) numbersFlat.push(num);
+          });
+
+          if (numbersFlat.length === 0) { closeModal(); return; }
+
+          const total = numbersFlat.length * 100;
           const booking = {
             id: Date.now(),
             name: name,
             phone: phone,
-            numbers: [...selectedNumbers],
+            numbers: numbersFlat,
             amount: total,
             paid: false
           };
-
           bookings.push(booking);
 
-          selectedNumbers.forEach(num => {
-            gridState[num] = 'booked';
-            const btn = grid.querySelector(`[data-num="${num}"]`);
-            if (btn) {
-              btn.classList.remove('selected');
-              btn.classList.add('booked');
-            }
-          });
-
-          selectedNumbers = [];
+          selQty = {};
+          gridState = computeGridFromBookings();
+          for (let i = 0; i < 100; i++) refreshBox(i);
           updateTriggerBtn();
-          saveState(); // දත්ත Save කරනවා
+          saveState();
           renderHistory();
           showSuccessAnimation();
         };
 
         function showSuccessAnimation() {
-          openModal(`
-            <div style="padding: 10px 0;">
-              <div style="font-size: 4.5rem; margin-bottom: 10px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; text-shadow: 0 0 20px rgba(34,224,122,0.5);">🎉</div>
-              <h2 class="modal-title" style="color:var(--green) !important; font-size:1.4rem; margin-bottom:10px;">සුබ පැතුම්!</h2>
-              <p style="color:#ffffff !important; font-size:1.1rem; font-weight:700; margin-bottom:20px;">ඔබ දැනටමත් එම අංක ටික ලාබා ගෙන ඇත.</p>
-              <button class="modal-btn btn-yes" onclick="window.closeModalGlobal()">හරි</button>
-            </div>
-          `);
+          openModal(
+            '<div style="padding: 10px 0;">' +
+              '<div style="font-size: 4.5rem; margin-bottom: 10px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; text-shadow: 0 0 20px rgba(34,224,122,0.5);">🎉</div>' +
+              '<h2 class="modal-title" style="color:var(--green) !important; font-size:1.4rem; margin-bottom:10px;">සුබ පැතුම්!</h2>' +
+              '<p style="color:#ffffff !important; font-size:1.1rem; font-weight:700; margin-bottom:20px;">ඔබ දැනටමත් එම අංක ටික ලාබා ගෙන ඇත.</p>' +
+              '<button class="modal-btn btn-yes" onclick="window.closeModalGlobal()">හරි</button>' +
+            '</div>'
+          );
+        }
+
+        function groupNumbers(numbers) {
+          const counts = {};
+          (numbers || []).map(Number).forEach(function (n) {
+            counts[n] = (counts[n] || 0) + 1;
+          });
+          return Object.keys(counts).map(Number).sort(function (a, b) { return a - b; }).map(function (n) {
+            const label = (n < 10 ? '0' : '') + n;
+            return counts[n] > 1 ? (label + ' ×' + counts[n]) : label;
+          }).join(', ');
         }
 
         function renderHistory() {
           historyBody.innerHTML = '';
-          
           if (bookings.length === 0) {
             historyBody.innerHTML = '<div style="text-align:center; color:#e9d5ff; font-size:0.9rem;">තවම කිසිවෙකු අංක ලබාගෙන නොමැත.</div>';
             return;
           }
-
-          [...bookings].reverse().forEach(b => {
+          bookings.slice().reverse().forEach(function (b) {
             const div = document.createElement('div');
             div.className = 'history-item';
-            div.id = `booking-${b.id}`;
-            
-            const numsFormatted = b.numbers.sort((a,b)=>a-b).map(n => (n<10?'0':'')+n).join(', ');
-            
-            div.innerHTML = `
-              <div class="h-details">
-                <strong>${b.name}</strong> <span style="font-size:0.9rem;">(${b.phone})</span><br>
-                අංක: <span style="color:var(--purple-light); font-weight:800;">${numsFormatted}</span><br>
-                මුදල: <span style="color:var(--green); font-weight:800;">රු. ${b.amount}.00</span>
-              </div>
-              <div class="h-actions">
-                ${!b.paid ? `
-                  <button class="h-btn paid-btn" onclick="window.markPaid(${b.id})">මුදල් හරි</button>
-                  <button class="h-btn remove-btn" onclick="window.removeBooking(${b.id})">ඉවත් කිරිම</button>
-                ` : `
-                  <div class="paid-success-msg">✅ මුදල් ලාබා ගැනිම සාර්ථකයි</div>
-                `}
-              </div>
-            `;
+            div.id = 'booking-' + b.id;
+            const numsFormatted = groupNumbers(b.numbers);
+            div.innerHTML =
+              '<div class="h-details">' +
+                '<strong>' + b.name + '</strong> <span style="font-size:0.9rem;">(' + b.phone + ')</span><br>' +
+                'අංක: <span style="color:var(--purple-light); font-weight:800;">' + numsFormatted + '</span><br>' +
+                'මුදල: <span style="color:var(--green); font-weight:800;">රු. ' + b.amount + '.00</span>' +
+              '</div>' +
+              '<div class="h-actions">' +
+                (!b.paid
+                  ? '<button class="h-btn paid-btn" onclick="window.markPaid(' + b.id + ')">මුදල් හරි</button>' +
+                    '<button class="h-btn remove-btn" onclick="window.removeBooking(' + b.id + ')">ඉවත් කිරිම</button>'
+                  : '<div class="paid-success-msg">✅ මුදල් ලාබා ගැනිම සාර්ථකයි</div>') +
+              '</div>';
             historyBody.appendChild(div);
           });
         }
 
-        window.markPaid = function(id) {
+        window.markPaid = function (id) {
           const pwd = prompt("ඔබගේ මුරපදය ඇතුලත් කරන්න");
           if (pwd === "555") {
-            const b = bookings.find(x => x.id === id);
+            const b = bookings.find(function (x) { return x.id === id; });
             if (b) {
               b.paid = true;
-              saveState(); // දත්ත Save කරනවා
+              saveState();
               renderHistory();
             }
           } else if (pwd !== null) {
@@ -860,19 +1093,16 @@
           }
         };
 
-        window.removeBooking = function(id) {
+        window.removeBooking = function (id) {
           const pwd = prompt("මුරපදය ඇතුලත් කරන්න");
           if (pwd === "555") {
-            const bIndex = bookings.findIndex(x => x.id === id);
+            const bIndex = bookings.findIndex(function (x) { return x.id === id; });
             if (bIndex > -1) {
-              const b = bookings[bIndex];
-              b.numbers.forEach(num => {
-                gridState[num] = 'available';
-                const btn = grid.querySelector(`[data-num="${num}"]`);
-                if (btn) btn.classList.remove('booked');
-              });
               bookings.splice(bIndex, 1);
-              saveState(); // දත්ත Save කරනවා
+              gridState = computeGridFromBookings();
+              saveState();
+              for (let i = 0; i < 100; i++) refreshBox(i);
+              updateTriggerBtn();
               renderHistory();
             }
           } else if (pwd !== null) {
@@ -880,6 +1110,7 @@
           }
         };
 
+        applyGridVisibility();
         renderHistory();
       })();
     </script>
